@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Bandingkan tiga versi EA XAUUSD dan lihat animasi candle, untung dan rugi serta unjuran modal.">
+<title>Gabungan 3 EA · Banding Mudah</title>
+<style>
+:root {
+  --desk: #f5f1e8;
+  --paper: #fffdfa;
+  --recess: #f8f5ee;
+  --ink: #242923;
+  --muted: #5a6459;
+  --line: #e0dbcf;
+  --strong-line: #a49e91;
+  --focus: #a54e18;
+  --accent: #efb06d;
+  --active: #f7e5cf;
+  --forest: #203931;
+  --on-forest: #fcfaee;
+  --green: #266044;
+  --negative: #9c3f34;
+  --chart-two: #a0612d;
+  --chart-three: #416986;
+  --chart-four: #9b4b62;
+  --body-font: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --number-font: ui-monospace, "SF Mono", Consolas, monospace;
+  --edge: clamp(14px, 4vw, 40px);
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--desk); font: 15px/1.5 var(--body-font); }
+h1, h2, h3, p, figure, dl { margin: 0; }
+h1,h2,h3 { line-height: 1.16; overflow-wrap: break-word; }
+h2 { font-size: 1.26rem; }
+h3 { font-size: 1rem; }
+a { color: var(--green); text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+[hidden] { display: none !important; }
+.shell { width: 100%; max-width: 71rem; padding-inline: var(--edge); margin-inline: auto; }
+.topbar { background: var(--paper); border-bottom: 1px solid var(--line); }
+.topbar .shell { min-height: 58px; display: flex; align-items: center; justify-content: space-between; gap: 8px 12px; flex-wrap: wrap; padding-block: 8px; }
+.brand { font-weight: 735; }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; gap: 6px; padding: 6px 12px; border: 1px solid var(--strong-line); border-radius: 6px; background: var(--paper); color: var(--ink); text-decoration: none; font: 650 .85rem/1.3 var(--body-font); cursor: pointer; }
+.button:hover { background: var(--recess); }
+.button:active { transform: translateY(1px); }
+.button:disabled { opacity: .6; cursor: not-allowed; }
+.button.primary { background: var(--accent); border-color: var(--focus); }
+.button.primary:hover { background: var(--active); }
+main { display: grid; gap: 20px; padding-block: 28px 48px; }
+.intro { display: grid; gap: 8px; }
+.intro h1 { font-size: clamp(1.9rem, 4vw, 2.8rem); font-weight: 750; letter-spacing: -.045em; }
+.intro nav, .links { display: flex; flex-wrap: wrap; gap: 8px 14px; }
+.intro nav { margin-top: 4px; }
+.small { color: var(--muted); font-size: .84rem; }
+.panel { min-width: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); }
+.panel-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 14px; align-items: baseline; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+.panel-body { display: grid; grid-template-columns: minmax(0,1fr); gap: 14px; padding: 14px 16px 16px; }
+.version-grid, .method-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; }
+.version-card, .method-card { display: grid; align-content: start; gap: 4px; padding: 10px 12px; border: 1px solid var(--line); border-top: 3px solid var(--series); border-radius: 8px; background: var(--recess); }
+.version-card output { display: block; font-size: clamp(1.2rem, 3vw, 1.9rem); line-height: 1.17; font-weight: 740; font-variant-numeric: tabular-nums; letter-spacing: -.035em; color: var(--series); overflow-wrap: anywhere; }
+.version-lama { --series: var(--chart-two); }
+.version-baharu { --series: var(--green); }
+.version-gandaan { --series: var(--chart-three); }
+.chart { min-width: 0; border: 1px solid var(--line); border-radius: 8px; padding: 12px; }
+.chart figcaption { margin-bottom: 3px; font-weight: 670; }
+canvas { display: block; width: 100%; }
+#cmp-history-chart, #cmp-forecast-chart { height: clamp(220px, 35vw, 330px); }
+#cmp-candles { height: clamp(225px, 34vw, 315px); }
+#combined-entry-chart { height: clamp(200px, 30vw, 265px); }
+.actual-events { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 4px; margin: 8px 0 0; padding: 0; list-style: none; }
+.actual-events li { min-width: 0; padding: 6px 8px; border-left: 3px solid var(--series); border-radius: 4px; font-size: .8rem; }
+.actual-events li[aria-current="step"] { background: var(--active); }
+.actual-events time { display: block; font-size: .75rem; color: var(--muted); }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-block: 8px 2px; }
+.slider { display: flex; align-items: center; flex: 1 1 130px; gap: 8px; min-width: 0; }
+.slider span { white-space: nowrap; }
+.slider input { accent-color: var(--forest); flex: 1; min-width: 0; width: 0; margin: 0; }
+.control-note { flex: 0 1 auto; }
+.notice { padding: 8px 12px; border-left: 3px solid var(--chart-two); border-radius: 0 6px 6px 0; background: var(--recess); }
+.table-scroll { overflow: auto; border: 1px solid var(--line); border-radius: 6px; }
+.table-scroll:focus-visible { outline-offset: -3px; }
+table { width: 100%; border-collapse: collapse; font-size: .86rem; font-variant-numeric: tabular-nums; }
+th, td { padding: 7px 10px; border-bottom: 1px solid var(--line); text-align: left; }
+thead { background: var(--recess); }
+thead th { font-weight: 680; }
+tbody tr:last-child > * { border-bottom: 0; }
+tbody th { font-weight: 625; }
+.num { text-align: right; white-space: nowrap; }
+.positive { color: var(--green); }
+.negative { color: var(--negative); }
+.lot-stage { display: grid; gap: 6px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--recess); }
+.lot-stage .controls { margin: 0; }
+.lot-stage .version-grid { margin-top: 2px; }
+.lot-stage .version-grid div { border-left: 3px solid var(--series); padding-left: 8px; }
+.lot-stage output { font-weight: 700; color: var(--series,var(--ink)); font-variant-numeric: tabular-nums; }
+.choices { display: flex; flex-wrap: wrap; gap: 6px 16px; padding: 0; margin: 0; min-width: 0; border: 0; }
+.choices legend { margin-bottom: 3px; font-weight: 670; }
+.choice { display: inline-flex; align-items: center; gap: 5px; min-height: 36px; cursor: pointer; }
+.choice input { accent-color: var(--forest); }
+.method-form { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 16px; }
+.method-message { display: block; min-height: 1.5em; font-size: .88rem; font-weight: 620; margin-top: 6px; }
+.method-grid { gap: 8px; }
+.method-card p { font-size: .85rem; }
+.method-card.is-active { background: var(--active); border-color: var(--series); }
+.flow-target { padding: 8px 12px; border-radius: 6px; background: var(--forest); color: var(--on-forest); }
+.flow-target strong { margin-right: 8px; }
+summary { cursor: pointer; font-weight: 650; }
+details > div { margin-top: 8px; }
+.techniques { display: grid; gap: 8px; }
+.techniques dl { display: grid; gap: 3px; }
+.techniques dt { font-weight: 670; }
+.techniques dd { margin: 0; }
+.forecast-form { display: flex; flex-wrap: wrap; align-items: end; gap: 8px 12px; }
+.field { display: grid; gap: 4px; min-width: 0; font-size: .86rem; font-weight: 650; }
+.field input, .field select { padding: 5px 8px; width: 100%; min-height: 44px; border: 1px solid var(--strong-line); border-radius: 6px; color: var(--ink); background: var(--paper); font: 15px var(--body-font); }
+.field input { max-width: 10rem; }
+.forecast-totals { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; margin-top: 6px; }
+.forecast-totals div { min-width: 0; padding: 6px 8px; border-radius: 6px; background: var(--recess); }
+.forecast-totals output { display: block; font-weight: 700; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.forecast-totals div:nth-child(2) { color: var(--forest); border: 1px solid var(--strong-line); }
+.forecast-risk { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.forecast-risk output { font-variant-numeric: tabular-nums; font-weight: 650; }
+@media (max-width: 620px) {
+  .panel-head, .panel-body { padding-inline: 10px; }
+  .version-grid { gap: 4px; }
+  .version-card { padding-inline: 6px; }
+  .version-card output { font-size: clamp(.92rem,3.7vw,1.4rem); }
+  .version-card h3 { font-size: .85rem; }
+  .version-card .small, .forecast-totals .small { font-size: .75rem; }
+  .method-grid { grid-template-columns: minmax(0,1fr); }
+  .actual-events { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .forecast-totals div { padding-inline: 4px; }
+  .forecast-totals output { font-size: .83rem; }
+  .chart { padding: 8px; }
+}
+@media (max-width: 360px) {
+  .forecast-totals { grid-template-columns: minmax(0,1fr); }
+  .forecast-totals div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 8px; padding-inline: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="shell"><a class="button" href="#banding-baki">Banding baki</a><span class="brand">XAUUSD · Banding Mudah</span></div>
+</header>
+<main class="shell">
+  <header class="intro">
+    <h1>Satu akaun, tiga versi EA</h1>
+    <p>Tiga versi bermula dengan <strong>US$20</strong>. Tengok duit naik, jatuh dan berubah bila saiz lot bertambah.</p>
+    <nav aria-label="Bahagian halaman"><a class="button" href="#banding-baki">Banding baki</a><a class="button" href="#cara-entry">Lihat candle</a><a class="button primary" href="#cuba-modal">Cuba modal</a></nav>
+  </header>
+
+  <section class="panel" aria-labelledby="banding-baki">
+    <div class="panel-head"><h2 id="banding-baki">Berapa duit yang tinggal?</h2><p class="small">Replay MT5 · Jan 2010–Okt 2026</p></div>
+    <div class="panel-body">
+      <div class="version-grid">
+        <article class="version-card version-lama"><h3>Versi lama</h3><output id="cmp-history-old">US$857.94</output><p class="small">Lot asas 0.10</p></article>
+        <article class="version-card version-baharu"><h3>Versi baharu</h3><output id="cmp-history-targeted">US$907.79</output><p class="small">Tapis SELL L4 H1 · BUY H4 bertahap</p></article>
+        <article class="version-card version-gandaan"><h3>Versi gandaan</h3><output id="cmp-history-doubling">US$6,283.00</output><p class="small">BUY H4 ikut gandaan baki</p></article>
+      </div>
+      <figure class="chart">
+        <figcaption id="cmp-history-caption">Perjalanan baki selepas kos (US$)</figcaption>
+        <canvas id="cmp-history-chart" role="img" aria-labelledby="cmp-history-caption" aria-describedby="cmp-history-description">Lama US$857.94, baharu US$907.79 dan gandaan US$6,283.00 di akhir replay.</canvas>
+        <div class="controls">
+          <button class="button primary" type="button" id="cmp-history-play" disabled>Main baki</button>
+          <label class="slider small"><span>Bulan replay</span> <input type="range" id="cmp-history-range" min="0" max="202" value="202" disabled></label>
+          <output id="cmp-history-month" class="small control-note" for="cmp-history-range">Okt 2026</output>
+        </div>
+        <label class="choice small"><input type="checkbox" id="cmp-history-focus" disabled> Fokus pada lama dan baharu</label>
+        <p class="small" id="cmp-history-description">Semua bermula pada US$20. Garis menunjukkan baki yang sudah dikira selepas trade ditutup.</p>
+      </figure>
+      <div class="table-scroll" role="region" aria-label="Perbandingan tiga versi dalam replay MT5" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">Metrik</th><th scope="col" class="num">Lama</th><th scope="col" class="num">Baharu</th><th scope="col" class="num">Gandaan</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Untung bersih</th><td class="num">+US$837.94</td><td class="num">+US$887.79</td><td class="num">+US$6,263.00</td></tr>
+            <tr><th scope="row">Drawdown ekuiti</th><td class="num">31.17%</td><td class="num positive">26.53%</td><td class="num negative">46.86%</td></tr>
+            <tr><th scope="row">Kejatuhan ekuiti maksimum (US$)</th><td class="num">66.17</td><td class="num positive">61.67</td><td class="num negative">5,480.17</td></tr>
+            <tr><th scope="row">Bulan untung</th><td class="num">123/202</td><td class="num positive">133/202</td><td class="num">113/202</td></tr>
+            <tr><th scope="row">Stop-out</th><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="notice small"><strong>Drawdown</strong> ialah jarak duit turun dari puncak. Versi gandaan berakhir paling tinggi dalam replay ini dan mengalami kejatuhan paling besar.</p>
+      <details>
+        <summary>Peraturan lot yang berbeza</summary>
+        <div class="lot-stage">
+          <p><strong>BUY EA-207 L3 H4 sahaja</strong> berubah ikut tangga di bawah.</p>
+          <div class="controls">
+            <button class="button" type="button" id="cmp-lot-play" disabled>Main tangga lot</button>
+            <label class="slider small"><span>Baki contoh</span> <input id="cmp-lot-range" type="range" min="0" max="9" value="0" disabled></label>
+            <output id="cmp-lot-capital" for="cmp-lot-range">US$20</output>
+          </div>
+          <div class="version-grid" aria-label="Perbandingan lot BUY H4">
+            <div class="version-lama">Lama <output id="cmp-lot-old" for="cmp-lot-range">0.10 lot</output></div>
+            <div class="version-baharu">Baharu <output id="cmp-lot-targeted" for="cmp-lot-range">0.10 lot</output></div>
+            <div class="version-gandaan">Gandaan <output id="cmp-lot-doubling" for="cmp-lot-range">0.10 lot</output></div>
+          </div>
+          <p class="small">Baharu menutup SELL L4 H1 dan tambah lot BUY L3 H4 pada US$100 dan US$250. Gandaan juga menutup SELL L4, dengan BUY H4 berganda pada US$40, US$80, US$160 dan seterusnya. Lot turun semula bila baki jatuh bawah ambang.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="cara-entry">
+    <div class="panel-head"><h2 id="cara-entry">Macam mana robot masuk?</h2><p class="small">Cari signal → Buka posisi → Tutup posisi</p></div>
+    <div class="panel-body">
+      <div class="method-grid">
+        <article class="method-card version-baharu" data-combined-method="207"><h3>EA-207 · Pecah paras</h3><p>Harga lepasi puncak lama, robot cari BUY.</p></article>
+        <article class="method-card version-lama" data-combined-method="036"><h3>EA-036 · Ikut arah</h3><p>Garis laju di atas garis perlahan. Robot periksa kekuatan trend sebelum BUY.</p></article>
+        <article class="method-card version-gandaan" data-combined-method="203"><h3>EA-203 · Belok arah</h3><p>Garis KAMA baru membelok ke atas dan harga di atas EMA 200, robot cari BUY.</p></article>
+      </div>
+      <p class="flow-target"><strong>↓ Satu akaun MT5</strong> Setiap strategi urus posisi sendiri menggunakan ID strategi berasingan.</p>
+      <div class="method-form">
+        <fieldset class="choices"><legend>Pilih cara</legend>
+          <label class="choice"><input type="radio" name="cmp-method" value="207" checked> EA-207</label>
+          <label class="choice"><input type="radio" name="cmp-method" value="036"> EA-036</label>
+          <label class="choice"><input type="radio" name="cmp-method" value="203"> EA-203</label>
+        </fieldset>
+        <fieldset class="choices"><legend>Lihat apa jadi</legend>
+          <label class="choice"><input type="radio" name="cmp-outcome" value="profit" checked> Untung</label>
+          <label class="choice"><input type="radio" name="cmp-outcome" value="loss"> Rugi</label>
+        </fieldset>
+      </div>
+      <figure class="chart">
+        <figcaption id="cmp-candles-caption">Candle contoh · Satu langkah pada satu masa</figcaption>
+        <canvas id="cmp-candles" role="img" aria-labelledby="cmp-candles-caption" aria-describedby="cmp-method-message">BUY untung jika harga keluar lebih tinggi daripada harga masuk selepas kos. SL menutup posisi apabila harga mencapai paras rugi.</canvas>
+        <div class="controls">
+          <button class="button primary" type="button" id="cmp-method-play" disabled>Main candle</button>
+          <label class="slider small"><span>Langkah candle</span> <input id="cmp-method-step" type="range" min="1" max="4" value="1" disabled></label>
+        </div>
+        <output id="cmp-method-message" class="method-message" for="cmp-method-step">Cari signal. Harga menghampiri puncak lama.</output>
+      </figure>
+      <div class="notice small"><strong>Untung BUY</strong> apabila harga keluar lebih tinggi daripada harga masuk selepas kos. <strong>Untung SELL</strong> apabila harga keluar lebih rendah. <strong>SL</strong> ialah paras hentikan rugi. <strong>TP</strong> ialah sasaran ambil untung.</div>
+      <details>
+        <summary>Syarat entry dan exit dalam EA</summary>
+        <div class="techniques small">
+          <dl><dt>EA-207 / D1, H4, H1</dt><dd>Cari fractal swing yang belum ditembusi pada candle tutup. BUY apabila harga menembusi paras swing high selepas offset. SELL menggunakan swing low. SL, TP dan trailing mengikut lane. L3 H4 menggunakan jarak harga US$8 untuk SL dan US$49 untuk TP.</dd></dl>
+          <dl><dt>EA-036 / M15</dt><dd>BUY bila EMA 67 (high) di atas SMA 234 (close), beza sekurang-kurangnya 2.7282× ATR, slope meluluskan ambang, MACD melepasi garis signal dan ADX ≥22. SELL menggunakan keadaan menurun dengan ambang slope tersendiri. ATR 20 mesti di bawah 79.076. SL awal 4.4269× ATR. Trailing dikemas kini selepas candle tutup. Persilangan MA juga boleh menutup posisi.</dd></dl>
+          <dl><dt>EA-203 / H1</dt><dd>BUY bila candle tutup di atas EMA 200 dan KAMA, ER ≥0.45, serta harga atau slope baru berubah ke arah naik. SELL guna syarat arah bawah. SL 2× ATR 14. TP 4.5× jarak SL. Lot defensif 0.03 apabila P&amp;L bulanan EA jatuh ke −US$1.20. Entry baharu dikunci apabila kerugian bulan mencecah −US$2.50 atau untung mencapai +US$2.50.</dd></dl>
+        </div>
+      </details>
+      <details>
+        <summary>Tiga posisi sebenar dalam replay MT5</summary>
+        <figure class="chart">
+          <figcaption id="cmp-real-caption">Harga fill · 11–12 Apr 2024 UTC</figcaption>
+          <canvas id="combined-entry-chart" role="img" aria-labelledby="cmp-real-caption" aria-describedby="combined-entry-status">Enam fill daripada tiga posisi BUY ditunjukkan di bawah.</canvas>
+          <div class="controls">
+            <button class="button" type="button" id="combined-entry-play" disabled>Main entry</button>
+            <label class="slider small"><span>Langkah fill</span> <input id="combined-entry-scrub" type="range" min="1" max="6" value="1" disabled></label>
+          </div>
+          <output class="small" id="combined-entry-status" for="combined-entry-scrub">EA-207 · BUY 0.15 lot</output>
+          <ol class="actual-events" id="combined-entry-events" aria-label="Fill sebenar MT5 mengikut urutan masa">
+            <li data-ea="207" data-price="2364.609" data-event="entry" data-label="EA-207 · BUY 0.15 lot" class="version-baharu"><time datetime="2024-04-11T18:43:01Z">11 Apr 18:43</time>EA-207 BUY</li>
+            <li data-ea="036" data-price="2376.269" data-event="entry" data-label="EA-036 · BUY 0.10 lot" class="version-lama"><time datetime="2024-04-12T00:30:00Z">12 Apr 00:30</time>EA-036 BUY</li>
+            <li data-ea="203" data-price="2387.072" data-event="entry" data-label="EA-203 · BUY 0.10 lot" class="version-gandaan"><time datetime="2024-04-12T06:00:00Z">12 Apr 06:00</time>EA-203 BUY</li>
+            <li data-ea="207" data-price="2413.977" data-event="exit" data-label="EA-207 · TP · +US$7.38" class="version-baharu"><time datetime="2024-04-12T14:14:05Z">12 Apr 14:14</time>EA-207 TP</li>
+            <li data-ea="036" data-price="2401.766" data-event="exit" data-label="EA-036 · Trailing SL · +US$2.54" class="version-lama"><time datetime="2024-04-12T15:24:08Z">12 Apr 15:24</time>EA-036 Trailing SL</li>
+            <li data-ea="203" data-price="2372.276" data-event="exit" data-label="EA-203 · SL · −US$1.49" class="version-gandaan"><time datetime="2024-04-12T16:30:58Z">12 Apr 16:30</time>EA-203 SL</li>
+          </ol>
+        </figure>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Posisi BUY pada 11 dan 12 April 2024">
+          <table>
+            <thead><tr><th scope="col">BUY · waktu UTC</th><th scope="col" class="num">Lot</th><th scope="col" class="num">Entry</th><th scope="col" class="num">SL awal</th><th scope="col" class="num">TP</th><th scope="col" class="num">Exit</th><th scope="col" class="num">Bersih</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">EA-207 · 11 Apr 18:43</th><td class="num">0.15</td><td class="num">2364.609</td><td class="num">2356.976</td><td class="num">2413.976</td><td class="num">2413.977</td><td class="num positive">+US$7.38</td></tr>
+              <tr><th scope="row">EA-036 · 12 Apr 00:30</th><td class="num">0.10</td><td class="num">2376.269</td><td class="num">2360.582</td><td class="num">—</td><td class="num">2401.766</td><td class="num positive">+US$2.54</td></tr>
+              <tr><th scope="row">EA-203 · 12 Apr 06:00</th><td class="num">0.10</td><td class="num">2387.072</td><td class="num">2372.288</td><td class="num">2456.840</td><td class="num">2372.276</td><td class="num negative">−US$1.49</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small">EA-207 keluar di TP, EA-036 melalui trailing stop yang sudah melepasi entry, dan EA-203 di SL. Tiga posisi ini datang daripada versi baharu.</p>
+      </details>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Trade H4 yang sama merentas versi">
+        <table>
+          <thead><tr><th scope="col">BUY H4 yang sama · 11 Apr 2024</th><th scope="col" class="num">Lot</th><th scope="col" class="num">Untung bersih</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Lama</th><td class="num">0.10</td><td class="num positive">+US$4.92</td></tr>
+            <tr><th scope="row">Baharu</th><td class="num">0.15</td><td class="num positive">+US$7.38</td></tr>
+            <tr><th scope="row">Gandaan</th><td class="num">6.40</td><td class="num positive">+US$314.86</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small">Harga sama dalam ketiga-tiga replay. BUY pada 2364.609 → keluar pada 2413.977. Lot lebih besar membesarkan kesan pergerakan harga dalam kedua-dua arah.</p>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="cuba-modal">
+    <div class="panel-head"><h2 id="cuba-modal">Cuba dengan modal sendiri</h2><p class="small">Unjuran 12 bulan daripada data replay</p></div>
+    <div class="panel-body">
+      <form id="cmp-forecast-form" class="forecast-form">
+        <label class="field">Modal mula (US$)<input id="cmp-capital" type="number" min="0.01" step="any" value="20" inputmode="decimal" required aria-describedby="cmp-forecast-error"></label>
+        <label class="field">Pilih versi<select id="cmp-forecast-version"><option value="old">Lama</option><option value="targeted" selected>Baharu</option><option value="doubling">Gandaan</option></select></label>
+        <button class="button primary" type="submit">Kira unjuran</button>
+      </form>
+      <p class="negative small" id="cmp-forecast-error" role="alert" hidden></p>
+      <figure class="chart">
+        <figcaption id="cmp-forecast-caption">Anggaran baki selepas kos (US$)</figcaption>
+        <canvas id="cmp-forecast-chart" role="img" aria-labelledby="cmp-forecast-caption" aria-describedby="cmp-forecast-month cmp-forecast-note">Masukkan modal untuk melihat baki unjuran bagi bulan 1 hingga 12.</canvas>
+        <div class="controls">
+          <button class="button" type="button" id="cmp-forecast-play" disabled>Main unjuran</button>
+          <label class="slider small"><span>Bulan unjuran</span> <input id="cmp-forecast-range" type="range" min="1" max="12" value="12" disabled></label>
+          <output id="cmp-forecast-month" class="small control-note" for="cmp-forecast-range">Bulan ke-12</output>
+        </div>
+        <div class="forecast-totals">
+          <div><span class="small">Rendah · P10</span><output id="cmp-forecast-p10" for="cmp-capital cmp-forecast-version cmp-forecast-range">—</output></div>
+          <div><span class="small">Tengah · Median</span><output id="cmp-forecast-p50" for="cmp-capital cmp-forecast-version cmp-forecast-range">—</output></div>
+          <div><span class="small">Tinggi · P90</span><output id="cmp-forecast-p90" for="cmp-capital cmp-forecast-version cmp-forecast-range">—</output></div>
+        </div>
+      </figure>
+      <div class="forecast-risk small" aria-label="Bilangan senario risiko pada akhir 12 bulan">
+        <span>Berakhir bawah modal <output id="cmp-forecast-loss" for="cmp-capital cmp-forecast-version">—</output></span>
+        <span>Baki menyentuh US$0 <output id="cmp-forecast-zero" for="cmp-capital cmp-forecast-version">—</output></span>
+      </div>
+      <p id="cmp-forecast-note" class="small" aria-live="polite">Model daripada untung rugi bulanan replay.</p>
+      <details>
+        <summary>Cara model ini mengira</summary>
+        <div class="techniques small">
+          <p>Model mengambil blok tiga bulan daripada Nov 2021 hingga Okt 2026. Untuk baharu dan gandaan, untung rugi trade lain datang daripada versi baharu. Hanya lot BUY L3 H4 dikira semula pada awal bulan, dengan had 100 lot pada simbol akaun sen yang diuji.</p>
+          <p>Jalur berlorek ialah 80% senario tengah pada setiap bulan. Laluan model berhenti apabila baki akhir bulan menyentuh US$0. Margin, ekuiti dalam bulan dan stop-out broker perlu dinilai melalui replay MT5.</p>
+          <p>Unjuran Explorer menggunakan baki akhir US$907.79. Kalkulator ini bermula dengan modal yang anda masukkan. <a href="https://otexts.com/fpp3/advanced.html#sec-bootstrap">Kaedah bootstrap blok</a></p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <footer class="links small">
+    <a href="combined-207-036-203/runs/shared-usd20-2010/monthly.csv" download>Bulanan lama</a>
+    <a href="combined-207-036-203/runs/shared-usd20-targeted-growth-2010/monthly.csv" download>Bulanan baharu</a>
+    <a href="combined-207-036-203/runs/shared-usd20-doubling-growth-2010/monthly.csv" download>Bulanan gandaan</a>
+    <a href="combined-207-036-203/runs/shared-usd20-targeted-growth-2010/summary.json">Ringkasan MT5 baharu</a>
+    <a href="combined-207-036-203/runs/shared-usd20-doubling-growth-2010/summary.json">Ringkasan MT5 gandaan</a>
+  </footer>
+</main>
+<script defer src="combined-207-036-203/comparison-data.js"></script>
+<script defer src="combined-207-036-203/comparison-history.js"></script>
+<script defer src="combined-207-036-203/comparison-candles.js"></script>
+<script defer src="combined-207-036-203/explorer-entry.js"></script>
+<script defer src="combined-207-036-203/comparison-forecast.js"></script>
+</body>
+</html>

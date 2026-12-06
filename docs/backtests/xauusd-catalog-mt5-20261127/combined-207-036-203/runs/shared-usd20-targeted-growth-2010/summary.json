@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "version": "targeted-growth",
+  "native_replay": {
+    "status": "completed",
+    "full_window_verified": true,
+    "symbol": "XAUUSD",
+    "chart_timeframe": "H1",
+    "start_utc": "2010-01-01",
+    "end_utc_exclusive": "2026-11-01",
+    "initial_balance_usd": "20.00",
+    "execution_delay_ms": 500,
+    "tick_count": 521892284,
+    "history_quality": "100% real ticks",
+    "estimated_closing_cost_usd_per_ounce": "0.10"
+  },
+  "metrics": {
+    "native_net_before_additional_cost_usd": "933.396",
+    "additional_closing_cost_usd": "45.6050",
+    "net_after_cost_usd": "887.7910",
+    "final_balance_after_cost_usd": "907.7910",
+    "minimum_month_end_balance_after_cost_usd": "31.2418",
+    "minimum_realized_balance_after_cost_usd": "20",
+    "observed_months": 202,
+    "positive_months": 133,
+    "closed_trades": 4396,
+    "stopout_closes": 0,
+    "native_profit_factor": "1.46",
+    "native_equity_drawdown_relative": {
+      "percent": "26.53",
+      "amount_us_cents": "1814.69"
+    },
+    "native_equity_drawdown_maximal": {
+      "percent": "6.16",
+      "amount_us_cents": "6167.17"
+    },
+    "native_balance_drawdown_relative": {
+      "percent": "19.43",
+      "amount_us_cents": "1303.99"
+    }
+  },
+  "sizing_audit": {
+    "status": "verified",
+    "opening_orders": 4396,
+    "l4_h1_short_orders": 0,
+    "l3_h4_buy_orders_with_sizing_receipt": 588
+  }
+}
