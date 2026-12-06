@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Replay empat bakul EA‑1251 dengan harga XAUUSD dan fill MT5 sebenar.">
+<title>Replay bakul EA‑1251</title>
+<style>
+/* Hallmark · v2.0.0 · shape: app screen · genre: modern-minimal · theme: Grouped Recovery (existing family) · scope: app · signature: price replay against a stepped basket entry */
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V4 · weakest: E, chart needs precise separation between completed candles and timed fills */
+:root {
+  --desk: #f5f1e8;
+  --paper: #fffdfa;
+  --recess: #f0ebe0;
+  --ink: #222a24;
+  --muted: #546155;
+  --rule: #dad4c6;
+  --edge-rule: #8d9388;
+  --forest: #203931;
+  --forest-hover: #2e4e40;
+  --focus: #964616;
+  --night: #172822;
+  --chart-text: #e2e9db;
+  --chart-note: #becbbf;
+  --chart-grid: #3b5248;
+  --trace: #d6e5d9;
+  --prior: #a2b5aa;
+  --up: #73a38f;
+  --down: #acb8a9;
+  --with: #9cddac;
+  --against: #ffb198;
+  --with-zone: #203e33;
+  --against-zone: #3f312c;
+  --entry: #f3cd81;
+  --exit: #e1e9e1;
+  --with-ink: #20543a;
+  --with-bg: #e1ede2;
+  --against-ink: #763a2c;
+  --against-bg: #f6e3da;
+  --body-font: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --edge: clamp(16px, 3.5vw, 44px);
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body {
+  margin: 0;
+  background: var(--desk);
+  color: var(--ink);
+  font: 400 1rem/1.5 var(--body-font);
+  font-synthesis: none;
+  font-variant-numeric: tabular-nums;
+}
+[hidden] { display: none !important; }
+.shell { max-width: 82rem; margin-inline: auto; padding-inline: var(--edge); }
+a { color: var(--forest); text-underline-offset: .2em; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+button, select, input { font: inherit; }
+button, select, summary { cursor: pointer; }
+button:disabled { opacity: .55; cursor: not-allowed; }
+button {
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--edge-rule);
+  border-radius: 6px;
+  padding: 8px 12px;
+}
+button:hover, select:hover { background: var(--recess); }
+button:active { background: var(--rule); }
+h1, h2, p, figure, dl, dd { margin: 0; }
+h1, h2 { min-width: 0; overflow-wrap: break-word; text-wrap: balance; line-height: 1.15; }
+h1 { font-size: 2.15rem; font-weight: 700; letter-spacing: -.035em; }
+h2 { font-size: 1.125rem; }
+.top { border-bottom: 1px solid var(--rule); }
+.top .shell { display: flex; align-items: center; min-height: 48px; }
+.top a { font-size: .875rem; padding-block: 12px; }
+main { padding-block: 24px 32px; }
+.intro { margin-block-end: 16px; }
+.intro p { color: var(--muted); margin-block-start: 4px; }
+.cases {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-block-end: 16px;
+}
+.case {
+  min-height: 55px;
+  padding: 8px 12px;
+  text-align: start;
+  line-height: 1.3;
+}
+.case[aria-pressed="true"] { background: var(--with-bg); color: var(--ink); border-color: var(--forest); }
+.case[aria-pressed="true"]:hover { background: var(--recess); }
+.case strong { display: block; font-size: .9375rem; }
+.case span { display: block; color: var(--muted); font-size: .8125rem; margin-block-start: 2px; }
+.workbench {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(14rem, 17rem);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: var(--paper);
+}
+.chart-column { min-width: 0; }
+.chart-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 16px;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+}
+.chart-head .units { color: var(--muted); font-size: .8125rem; }
+.plot {
+  background: var(--night);
+  color: var(--chart-text);
+}
+canvas {
+  width: 100%;
+  height: 345px;
+  display: block;
+  cursor: crosshair;
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  padding: 8px 16px 12px;
+  color: var(--chart-note);
+  font-size: .8125rem;
+}
+.legend span { display: inline-flex; align-items: center; gap: 4px; }
+.legend i { width: 13px; height: 3px; background: var(--swatch); }
+.legend .good { --swatch: var(--with); }
+.legend .bad { --swatch: var(--against); }
+.legend .average { --swatch: var(--entry); }
+.legend .prices { --swatch: var(--trace); }
+.legend .symbol { color: var(--exit); font-size: 1rem; font-style: normal; line-height: 1; }
+.controls { padding: 8px 16px 12px; }
+.transport { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.transport button, .transport select { min-height: 44px; }
+.transport button { font-size: .875rem; }
+.transport .play {
+  min-width: 104px;
+  color: var(--paper);
+  background: var(--forest);
+  border-color: var(--forest);
+  font-weight: 700;
+}
+.transport .play:hover, .transport .play:active { background: var(--forest-hover); color: var(--paper); }
+.transport label { margin-inline-start: auto; color: var(--muted); font-size: .8125rem; }
+.transport select {
+  color: var(--ink);
+  background: var(--paper);
+  padding: 4px 8px;
+  border: 1px solid var(--edge-rule);
+  border-radius: 6px;
+}
+.scrub { margin-block-start: 4px; width: 100%; display: block; min-height: 33px; accent-color: var(--forest); }
+.time-row { display: flex; justify-content: space-between; color: var(--muted); font-size: .8125rem; gap: 4px; }
+.readout { padding: 16px; border-inline-start: 1px solid var(--rule); }
+.readout h2 { margin-bottom: 12px; }
+.state {
+  display: inline-block;
+  color: var(--ink);
+  background: var(--recess);
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-weight: 700;
+  font-size: .875rem;
+}
+.state[data-tone="with"] { color: var(--with-ink); background: var(--with-bg); }
+.state[data-tone="against"] { color: var(--against-ink); background: var(--against-bg); }
+.metrics { margin-block: 12px; }
+.metrics > div {
+  padding-block: 8px;
+  border-top: 1px solid var(--rule);
+}
+.metrics dt { font-size: .8125rem; color: var(--muted); }
+.metrics dd { font-size: 1rem; font-weight: 700; }
+.metrics .price { font-size: 1.5rem; line-height: 1.25; letter-spacing: -.035em; }
+.description { color: var(--muted); font-size: .8125rem; }
+.notes { margin-block-start: 12px; color: var(--muted); font-size: .875rem; max-width: 90ch; }
+details { margin-top: 16px; border-top: 1px solid var(--rule); }
+summary { min-height: 44px; padding-block: 12px; font-weight: 700; }
+.sources { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-block: 8px; font-size: .875rem; }
+table { width: 100%; border-collapse: collapse; text-align: start; font-size: .875rem; }
+th, td { padding: 8px; border-bottom: 1px solid var(--rule); text-align: start; }
+thead { color: var(--muted); }
+td button { padding: 4px 8px; text-align: start; min-height: 44px; }
+.fallback { background: var(--paper); padding: 16px; border: 1px solid var(--rule); }
+@media (max-width: 820px) {
+  .workbench { grid-template-columns: minmax(0, 1fr); }
+  .readout { border-inline-start: 0; border-block-start: 1px solid var(--rule); }
+  .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 12px; }
+}
+@media (max-width: 570px) {
+  main { padding-block-start: 16px; }
+  h1 { font-size: 1.8rem; }
+  .cases { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  canvas { height: 305px; }
+  .chart-head, .legend, .controls, .readout { padding-inline: 12px; }
+  .transport { gap: 4px; }
+  .transport button { padding-inline: 8px; }
+  .transport label span { display: none; }
+  .transport .play { min-width: 68px; }
+  .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  th, td { padding-inline: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="shell"><a href="Grouped-Recovery-Banding-Mudah.html">Kembali ke keputusan backtest</a></div>
+</header>
+<main class="shell">
+  <header class="intro">
+    <h1>Replay bakul EA‑1251</h1>
+    <p>Tengok harga emas bergerak memihak atau melawan bakul.</p>
+  </header>
+
+  <div id="replay" hidden>
+    <nav class="cases" id="cases" aria-label="Pilih bakul"></nav>
+    <section class="workbench" aria-label="Pemain replay bakul">
+      <div class="chart-column">
+        <figure>
+          <figcaption class="chart-head">
+            <h2>Harga XAUUSD</h2>
+            <span class="units">US$/auns, waktu UTC</span>
+            <p class="state" id="state"></p>
+          </figcaption>
+          <div class="plot">
+            <canvas id="chart" aria-label="Carta harga M15, purata entry berwajaran dan marker fill MT5" role="img"></canvas>
+            <div class="legend" aria-label="Petunjuk carta">
+              <span><i class="prices" aria-hidden="true"></i> Harga M15</span>
+              <span><i class="average" aria-hidden="true"></i> Purata entry</span>
+              <span><i class="good" aria-hidden="true"></i> Memihak</span>
+              <span><i class="bad" aria-hidden="true"></i> Melawan</span>
+              <span><b class="symbol" aria-hidden="true">◆</b> Entry</span>
+              <span><b class="symbol" aria-hidden="true">+</b> Recovery</span>
+              <span><b class="symbol" aria-hidden="true">×</b> Tutup</span>
+            </div>
+          </div>
+        </figure>
+        <div class="controls">
+          <div class="transport">
+            <button type="button" id="play" class="play">Main</button>
+            <button type="button" id="step">Langkah</button>
+            <button type="button" id="reset" aria-label="Kembali ke entry pertama">Mula balik</button>
+            <label for="speed"><span>Kelajuan </span>
+              <select id="speed" name="speed" aria-label="Kelajuan replay">
+                <option value=".5">0.5×</option>
+                <option value="1" selected>1×</option>
+                <option value="2">2×</option>
+                <option value="4">4×</option>
+              </select>
+            </label>
+          </div>
+          <input type="range" class="scrub" id="scrub" name="scrub" min="0" step="1" aria-label="Waktu replay">
+          <div class="time-row"><span id="start"></span><time id="clock"></time><span id="end"></span></div>
+        </div>
+      </div>
+      <aside class="readout" aria-label="Keadaan bakul">
+        <h2 id="case-title"></h2>
+        <dl class="metrics">
+          <div><dt id="mark-label">Harga rujukan</dt><dd class="price" id="mark"></dd></div>
+          <div><dt>Purata entry (US$/auns)</dt><dd id="average"></dd></div>
+          <div><dt>Pendedahan semasa</dt><dd id="volume"></dd></div>
+          <div><dt>Recovery terisi</dt><dd id="layers"></dd></div>
+          <div><dt>P&amp;L akhir selepas kos</dt><dd id="result"></dd></div>
+        </dl>
+        <p class="description" id="case-note"></p>
+      </aside>
+    </section>
+    <p class="notes">Hijau memihak pada harga lebih tinggi untuk BUY atau lebih rendah untuk SELL, berbanding purata entry. Arah guna harga paling baharu daripada penutup M15 atau fill MT5. Marker ikut masa dan harga fill sebenar.</p>
+    <details>
+      <summary>Fill MT5 untuk bakul ini</summary>
+      <div class="sources">
+        <a id="deal-source" href="">Lejar MT5 (CSV)</a>
+        <a href="https://github.com/AymanAziz/EA-robot/releases/download/trade-research-20261206/xauusd-grouped-recovery-structured.zip">Harga arkib M15 (CSV)</a>
+      </div>
+      <table aria-label="Fill MT5 mengikut masa">
+        <thead><tr><th scope="col">Masa UTC</th><th scope="col">Fill</th><th scope="col">Harga</th><th scope="col">Lot</th></tr></thead>
+        <tbody id="fill-list"></tbody>
+      </table>
+    </details>
+  </div>
+  <noscript>
+    <section class="fallback">
+      <h2>Hasil empat bakul</h2>
+      <p>Aktifkan JavaScript untuk mainkan carta.</p>
+      <ul>
+        <li>SELL, 9 hingga 10 Nov 2025, 500 ms. Empat posisi ditutup pada +US$0.0006.</li>
+        <li>SELL, 9 hingga 10 Nov 2025, 1,000 ms. Stop-out selepas 25 posisi, −US$21.0375.</li>
+        <li>SELL, 29 hingga 31 Jan 2025. Stop-out selepas 25 posisi, −US$26.5546.</li>
+        <li>BUY, 10 Ogos 2026. Enam posisi ditutup pada +US$0.0212.</li>
+      </ul>
+    </section>
+  </noscript>
+</main>
+<script type="application/json" id="replay-data">[{"id":"sell-500","label":"SELL, 500 ms","date":"9 hingga 10 Nov 2025","note":"Harga turun seketika dan EA sempat tutup selepas tiga recovery.","side":"sell","start":1762731900,"startOffset":-1800,"end":3096,"candles":[[-900,4010.805,4011.628,4004.538,4008.487],[0,4008.542,4009.269,4004.042,4007.412],[900,4007.423,4012.265,4004.9,4011.86],[1800,4011.87,4017.247,4011.132,4015.689],[2700,4015.721,4017.144,4014.341,4016.449]],"fills":[[0,4007.406,0.01,"open"],[778,4010.379,0.01,"add"],[956,4012.982,0.01,"add"],[1106,4016.002,0.01,"add"],[3095,4011.546,0.01,"out"],[3095,4011.511,0.01,"out"],[3096,4011.61,0.01,"out"],[3096,4011.65,0.01,"out"]],"net":0.0006,"stopout":false,"source":"evidence/catalog-EA1251/mt5_deals.csv"},{"id":"sell-1000","label":"SELL, 1,000 ms","date":"9 hingga 10 Nov 2025","note":"Signal SELL yang sama kekal terbuka selepas lantunan itu. Harga naik lagi hingga MT5 paksa tutup.","side":"sell","start":1762731901,"startOffset":-3601,"end":21179,"candles":[[-1801,4004.876,4011.654,4004.068,4010.841],[-901,4010.805,4011.628,4004.538,4008.487],[-1,4008.542,4009.269,4004.042,4007.412],[899,4007.423,4012.265,4004.9,4011.86],[1799,4011.87,4017.247,4011.132,4015.689],[2699,4015.721,4017.144,4014.341,4016.449],[3599,4016.463,4017.527,4011.325,4016.399],[4499,4016.426,4023.809,4016.271,4020.382],[5399,4020.306,4029.355,4019.102,4026.872],[6299,4026.845,4052.069,4026.845,4047.935],[7199,4047.91,4053.256,4045.568,4050.739],[8099,4050.775,4052.755,4041.507,4043.982],[8999,4043.95,4047.257,4037.717,4044.657],[9899,4044.656,4048.048,4039.854,4041.023],[10799,4041.07,4046.276,4038.47,4044.587],[11699,4044.529,4048.983,4043.531,4048.212],[12599,4048.134,4048.199,4045.238,4045.906],[13499,4045.855,4051.995,4044.965,4050.724],[14399,4050.755,4052.954,4049.937,4050.254],[15299,4050.267,4051.256,4047.357,4050.187],[16199,4050.148,4056.781,4050.063,4056.129],[17099,4056.1,4056.836,4052.698,4053.843],[17999,4053.879,4055.507,4052.527,4052.629],[18899,4052.607,4054.792,4049.947,4054.144],[19799,4054.208,4054.233,4050.074,4050.175],[20699,4050.169,4056.057,4050.162,4055.327]],"fills":[[0,4007.101,0.01,"open"],[778,4010.379,0.01,"add"],[955,4012.79,0.01,"add"],[1106,4015.929,0.01,"add"],[3695,4018.947,0.01,"add"],[3764,4021.754,0.01,"add"],[3775,4023.131,0.02,"add"],[5146,4025.176,0.02,"add"],[5161,4025.269,0.02,"add"],[5207,4028.213,0.02,"add"],[5228,4029.048,0.02,"add"],[5451,4029.598,0.03,"add"],[5491,4031.447,0.03,"add"],[5492,4031.766,0.03,"add"],[5628,4032.27,0.03,"add"],[5645,4032.787,0.03,"add"],[5658,4033.794,0.04,"add"],[5671,4034.485,0.04,"add"],[5686,4034.999,0.04,"add"],[5750,4035.668,0.04,"add"],[5754,4035.812,0.04,"add"],[5757,4036.55,0.05,"add"],[5760,4037.468,0.05,"add"],[5762,4037.915,0.05,"add"],[5764,4037.767,0.05,"add"],[21179,4061.398,0.05,"out"],[21179,4061.398,0.05,"out"],[21179,4061.398,0.05,"out"],[21179,4061.398,0.05,"out"],[21179,4061.398,0.04,"out"],[21179,4061.398,0.04,"out"],[21179,4061.398,0.04,"out"],[21179,4061.398,0.04,"out"],[21179,4061.398,0.04,"out"],[21179,4061.398,0.03,"out"],[21179,4061.398,0.03,"out"],[21179,4061.398,0.03,"out"],[21179,4061.398,0.03,"out"],[21179,4061.398,0.03,"out"],[21179,4061.398,0.02,"out"],[21179,4061.398,0.02,"out"],[21179,4061.398,0.02,"out"],[21179,4061.398,0.02,"out"],[21179,4061.398,0.02,"out"],[21179,4061.398,0.01,"out"],[21179,4061.398,0.01,"out"],[21179,4061.398,0.01,"out"],[21179,4061.398,0.01,"out"],[21179,4061.398,0.01,"out"],[21179,4061.398,0.01,"out"]],"net":-21.0375,"stopout":true,"source":"grouped-recovery/evidence/ea1251-baseline-d1000/mt5_deals.csv"},{"id":"sell-jan","label":"SELL, stop-out","date":"29 hingga 31 Jan 2025","note":"Harga naik selama hampir dua hari. Bakul SELL mencapai 0.71 lot sebelum MT5 paksa tutup.","side":"sell","start":1738183500,"startOffset":-3600,"end":152880,"candles":[[-2700,2754.494,2757.531,2751.061,2755.218],[-1800,2755.18,2758.254,2752.745,2755.533],[-900,2755.488,2759.037,2753.325,2757.105],[0,2757.145,2757.776,2755.087,2755.468],[900,2755.507,2755.91,2754.316,2754.91],[1800,2754.905,2755.79,2754.037,2755.476],[2700,2755.532,2756.909,2755.053,2756.735],[3600,2756.73,2757.619,2756.311,2757.243],[4500,2757.198,2759.65,2756.657,2759.022],[9000,2759.435,2759.991,2758.161,2759.928],[9900,2759.911,2760.685,2759.607,2760.363],[10800,2760.37,2760.516,2759.584,2760.015],[11700,2759.972,2760.378,2759.702,2760.306],[12600,2760.243,2760.374,2758.905,2759.442],[13500,2759.459,2761.313,2759.172,2761.141],[14400,2761.201,2762.523,2761.033,2762.059],[15300,2762.096,2762.529,2761.476,2762.159],[16200,2762.115,2762.115,2759.018,2760.507],[17100,2760.518,2761.294,2759.301,2760.682],[18000,2760.708,2761.342,2759.582,2759.964],[18900,2760.029,2760.842,2759.666,2760.107],[19800,2760.074,2761.061,2759.466,2760.902],[20700,2760.908,2761.647,2759.919,2760.397],[21600,2760.449,2760.569,2759.195,2759.888],[22500,2759.864,2760.555,2759.509,2760.305],[23400,2760.252,2760.727,2759.314,2759.819],[24300,2759.773,2761.426,2759.66,2760.551],[25200,2760.496,2762.168,2760.479,2761.556],[26100,2761.591,2762.577,2761.125,2761.735],[27000,2761.699,2763.393,2761.487,2762.865],[27900,2762.857,2763.356,2761.935,2762.24],[28800,2762.228,2762.228,2760.369,2760.964],[29700,2760.951,2761.228,2759.771,2760.494],[30600,2760.474,2761.065,2760.023,2760.516],[31500,2760.541,2760.78,2759.619,2760.38],[32400,2760.353,2760.353,2758.683,2759.269],[33300,2759.272,2761.148,2758.924,2760.566],[34200,2760.519,2762.015,2760.209,2761.303],[35100,2761.325,2762.483,2760.562,2761.261],[36000,2761.217,2762.63,2760.722,2761.636],[36900,2761.608,2766.445,2761.293,2765.558],[37800,2765.542,2767.034,2764.96,2766.304],[38700,2766.4,2768.363,2766.025,2766.517],[39600,2766.519,2767.581,2765.196,2767.18],[40500,2767.178,2769.528,2766.979,2769.132],[41400,2769.133,2771.962,2768.322,2770.87],[42300,2770.94,2772.998,2770.058,2772.554],[43200,2772.614,2773.577,2771.684,2772.034],[44100,2771.992,2776.603,2770.99,2776.195],[45000,2776.261,2776.453,2773.348,2774.931],[45900,2774.99,2776.05,2771.466,2775.121],[46800,2775.131,2775.925,2773.304,2774.815],[47700,2774.888,2775.604,2773.373,2774.269],[48600,2774.262,2776.602,2773.9,2776.478],[49500,2776.492,2779.131,2776.386,2778.0],[50400,2778.039,2779.291,2777.548,2778.192],[51300,2778.16,2778.5,2777.197,2778.266],[52200,2778.314,2778.456,2777.086,2777.85],[53100,2777.891,2779.359,2777.503,2778.244],[54000,2778.255,2779.432,2777.907,2778.046],[54900,2778.022,2778.479,2777.324,2777.699],[55800,2777.686,2778.76,2776.061,2778.652],[56700,2778.646,2779.238,2777.714,2778.651],[57600,2778.639,2780.921,2778.044,2780.408],[58500,2780.444,2781.218,2779.521,2780.212],[59400,2780.184,2783.051,2780.184,2781.881],[60300,2781.847,2782.211,2779.848,2780.682],[61200,2780.653,2784.651,2778.764,2783.818],[62100,2783.773,2786.074,2782.974,2785.773],[63000,2785.801,2786.073,2782.771,2783.85],[63900,2783.888,2788.264,2782.406,2786.837],[64800,2786.874,2787.335,2779.998,2783.981],[65700,2784.024,2789.197,2783.205,2787.768],[66600,2787.668,2790.055,2786.742,2789.929],[67500,2789.891,2791.141,2788.628,2789.826],[68400,2789.862,2792.621,2787.498,2791.812],[69300,2791.828,2796.778,2791.168,2795.411],[70200,2795.388,2798.469,2793.704,2793.992],[71100,2793.94,2794.751,2790.508,2791.449],[72000,2791.429,2794.534,2790.249,2792.498],[72900,2792.505,2794.311,2790.541,2790.595],[73800,2790.646,2792.194,2788.797,2790.412],[74700,2790.373,2791.857,2789.163,2791.233],[75600,2791.265,2794.996,2791.256,2794.56],[76500,2794.514,2795.956,2793.823,2795.536],[77400,2795.575,2796.574,2793.037,2793.898],[78300,2793.926,2797.076,2793.215,2794.807],[79200,2794.776,2795.429,2792.19,2794.699],[80100,2794.77,2796.006,2794.445,2795.236],[81000,2795.197,2795.459,2792.685,2794.164],[81900,2794.167,2794.57,2791.106,2791.515],[82800,2791.502,2793.086,2790.678,2792.959],[83700,2792.915,2793.679,2792.316,2793.363],[84600,2793.343,2795.035,2792.22,2794.235],[85500,2794.227,2795.506,2793.642,2794.795],[86400,2794.786,2796.743,2792.648,2795.036],[87300,2795.057,2798.245,2793.361,2795.581],[88200,2795.544,2798.476,2795.025,2795.999],[89100,2796.051,2796.403,2790.749,2792.056],[90000,2792.03,2795.008,2791.426,2793.155],[90900,2793.099,2794.795,2792.328,2793.385],[95400,2794.822,2795.804,2792.607,2794.996],[96300,2794.972,2795.459,2793.491,2794.872],[97200,2794.864,2794.864,2792.898,2793.485],[98100,2793.452,2796.97,2793.45,2796.146],[99000,2796.183,2799.645,2795.288,2797.746],[99900,2797.719,2798.649,2796.776,2797.75],[100800,2797.765,2798.502,2795.706,2796.248],[101700,2796.275,2797.175,2794.432,2795.771],[102600,2795.808,2796.536,2794.605,2796.141],[103500,2796.136,2796.646,2794.865,2795.036],[104400,2794.947,2796.183,2794.455,2795.473],[105300,2795.527,2796.645,2795.094,2796.344],[106200,2796.368,2797.437,2794.935,2796.984],[107100,2797.027,2798.241,2796.152,2796.528],[108000,2796.527,2797.517,2794.748,2796.352],[108900,2796.383,2797.855,2796.029,2796.301],[109800,2796.266,2798.251,2795.781,2797.169],[110700,2797.251,2797.842,2796.701,2796.889],[111600,2796.845,2797.572,2796.7,2797.099],[112500,2797.151,2797.439,2796.34,2796.453],[113400,2796.412,2796.412,2794.776,2795.178],[114300,2795.175,2795.693,2794.621,2794.969],[115200,2795.012,2796.004,2794.818,2795.898],[116100,2795.873,2796.476,2794.521,2795.854],[117000,2795.805,2796.467,2795.23,2796.073],[117900,2796.111,2796.238,2794.934,2795.495],[118800,2795.46,2796.386,2793.87,2794.791],[119700,2794.826,2795.892,2794.198,2795.573],[120600,2795.563,2795.968,2794.52,2794.915],[121500,2794.938,2795.163,2793.46,2794.614],[122400,2794.571,2795.659,2793.742,2794.681],[123300,2794.639,2795.72,2792.167,2792.792],[124200,2792.837,2796.25,2792.341,2795.936],[125100,2795.94,2799.927,2795.94,2799.819],[126000,2799.859,2801.072,2797.458,2797.857],[126900,2797.88,2799.739,2797.42,2798.232],[127800,2798.205,2799.455,2795.756,2797.908],[128700,2797.91,2798.257,2793.412,2793.886],[129600,2793.853,2794.793,2792.414,2794.109],[130500,2794.09,2794.426,2791.678,2793.317],[131400,2793.269,2795.38,2792.688,2794.752],[132300,2794.81,2795.196,2793.803,2794.541],[133200,2794.557,2796.413,2794.248,2794.625],[134100,2794.604,2795.287,2793.631,2793.791],[135000,2793.753,2795.151,2792.263,2792.843],[135900,2792.864,2794.716,2791.698,2794.104],[136800,2794.141,2794.496,2791.0,2791.926],[137700,2791.938,2794.751,2791.639,2794.202],[138600,2794.162,2795.269,2792.336,2795.172],[139500,2795.212,2797.271,2794.688,2796.712],[140400,2796.664,2798.009,2796.045,2797.077],[141300,2797.113,2800.867,2796.622,2800.195],[142200,2800.165,2802.847,2799.95,2801.931],[143100,2801.945,2805.95,2801.428,2805.298],[144000,2805.339,2807.711,2804.528,2807.19],[144900,2807.154,2807.84,2804.716,2805.489],[145800,2805.462,2805.813,2803.907,2804.699],[146700,2804.737,2806.573,2804.332,2805.04],[147600,2804.989,2808.54,2803.225,2807.137],[148500,2807.233,2807.761,2804.809,2806.384],[149400,2806.468,2807.292,2804.505,2805.702],[150300,2805.748,2807.838,2804.503,2807.582],[151200,2807.652,2809.519,2806.715,2809.16],[152100,2809.065,2812.532,2805.029,2812.315]],"fills":[[0,2755.616,0.01,"open"],[3944,2758.703,0.01,"add"],[13529,2761.269,0.01,"add"],[36704,2764.344,0.01,"add"],[37860,2767.113,0.01,"add"],[40579,2769.956,0.01,"add"],[40988,2771.424,0.02,"add"],[42053,2772.693,0.02,"add"],[43667,2773.974,0.02,"add"],[43826,2775.311,0.02,"add"],[48610,2776.534,0.02,"add"],[48661,2777.713,0.03,"add"],[49203,2778.481,0.03,"add"],[49971,2779.114,0.03,"add"],[57175,2780.188,0.03,"add"],[58062,2781.218,0.03,"add"],[58571,2781.672,0.04,"add"],[58641,2782.828,0.04,"add"],[58642,2782.86,0.04,"add"],[60953,2783.582,0.04,"add"],[61046,2784.116,0.04,"add"],[61064,2784.612,0.05,"add"],[61971,2785.073,0.05,"add"],[61972,2785.442,0.05,"add"],[61986,2785.793,0.05,"add"],[152880,2817.095,0.05,"out"],[152880,2817.095,0.05,"out"],[152880,2817.095,0.05,"out"],[152880,2817.095,0.05,"out"],[152880,2817.095,0.04,"out"],[152880,2817.095,0.04,"out"],[152880,2817.095,0.04,"out"],[152880,2817.095,0.04,"out"],[152880,2817.095,0.04,"out"],[152880,2817.095,0.03,"out"],[152880,2817.095,0.03,"out"],[152880,2817.095,0.03,"out"],[152880,2817.095,0.03,"out"],[152880,2817.095,0.03,"out"],[152880,2817.095,0.02,"out"],[152880,2817.095,0.02,"out"],[152880,2817.095,0.02,"out"],[152880,2817.095,0.02,"out"],[152880,2817.095,0.02,"out"],[152880,2817.095,0.01,"out"],[152880,2817.095,0.01,"out"],[152880,2817.095,0.01,"out"],[152880,2817.095,0.01,"out"],[152880,2817.095,0.01,"out"],[152880,2817.095,0.01,"out"]],"net":-26.5546,"stopout":true,"source":"grouped-recovery/evidence/five-year/annual-reset/2024-25/ea1251-baseline-d500/mt5_deals.csv"},{"id":"buy-500","label":"BUY, 500 ms","date":"10 Ogos 2026","note":"Harga jatuh selepas entry BUY, kemudian naik cukup jauh untuk bakul ditutup.","side":"buy","start":1786357800,"startOffset":-1800,"end":3679,"candles":[[-900,4340.97,4341.631,4339.008,4340.643],[0,4340.522,4344.194,4339.298,4343.517],[900,4343.451,4344.178,4337.718,4338.007],[1800,4337.929,4340.659,4335.375,4335.884],[2700,4335.939,4336.912,4329.713,4331.463],[3600,4331.682,4336.279,4328.754,4334.517]],"fills":[[0,4343.782,0.01,"open"],[275,4340.939,0.01,"add"],[833,4338.347,0.01,"add"],[1880,4335.28,0.01,"add"],[2593,4331.361,0.01,"add"],[2918,4329.773,0.01,"add"],[3676,4337.067,0.01,"out"],[3677,4337.252,0.01,"out"],[3677,4337.008,0.01,"out"],[3678,4337.008,0.01,"out"],[3678,4337.008,0.01,"out"],[3679,4336.862,0.01,"out"]],"net":0.0212,"stopout":false,"source":"evidence/catalog-EA1251/mt5_deals.csv"}]</script>
+<script>
+"use strict";
+
+const cases = JSON.parse(document.getElementById("replay-data").textContent);
+const elements = Object.fromEntries([
+  "replay", "cases", "chart", "play", "step", "reset", "speed", "scrub", "start", "clock", "end",
+  "case-title", "state", "mark", "mark-label", "average", "volume", "layers", "result", "case-note",
+  "deal-source", "fill-list"
+].map(id => [id, document.getElementById(id)]));
+const chart = elements.chart.getContext("2d");
+const style = getComputedStyle(document.documentElement);
+const colors = Object.fromEntries([
+  "night", "chart-text", "chart-note", "chart-grid", "trace", "prior", "up", "down",
+  "with", "against", "with-zone", "against-zone", "entry", "exit"
+].map(name => [name, style.getPropertyValue("--" + name).trim()]));
+const font = style.getPropertyValue("--body-font").trim();
+const prices = new Intl.NumberFormat("en-US", { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+const utcClock = new Intl.DateTimeFormat("en-GB", {
+  timeZone: "UTC", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23"
+});
+const utcDate = new Intl.DateTimeFormat("ms-MY", {
+  timeZone: "UTC", day: "numeric", month: "short"
+});
+let selected;
+let frames;
+let cursor = 0;
+let frameRequest = 0;
+let previousTime = 0;
+let playPosition = 0;
+let milestones;
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+let timeBounds;
+
+function timeLabel(offset, includeDate = false) {
+  const date = new Date((selected.start + offset) * 1000);
+  const time = utcClock.format(date);
+  return includeDate ? utcDate.format(date) + " " + time : time;
+}
+
+function makeFrames(basket) {
+  let lots = 0;
+  let amount = 0;
+  let enteredLots = 0;
+  let recovery = 0;
+  return basket.fills.map(([time, price, volume, kind]) => {
+    const units = Math.round(volume * 100);
+    if (kind === "out") {
+      lots -= units;
+    } else {
+      lots += units;
+      amount += price * units;
+      enteredLots += units;
+      if (kind === "add") recovery += 1;
+    }
+    return { time, price, volume, kind, lots, recovery, average: amount / enteredLots };
+  });
+}
+
+function priceObservation(fill, candle) {
+  if (!candle || fill.time >= candle[0]) {
+    return { time: fill.time, price: fill.price, label: "Harga fill terakhir", isCandle: false };
+  }
+  return { time: candle[0], price: candle[4], label: "Tutup M15 terakhir", isCandle: true };
+}
+
+function draw() {
+  const bounds = elements.chart.getBoundingClientRect();
+  const width = bounds.width;
+  const height = bounds.height;
+  if (!width || !height) return;
+  const ratio = Math.min(devicePixelRatio || 1, 2);
+  const pixelWidth = Math.round(width * ratio);
+  const pixelHeight = Math.round(height * ratio);
+  if (elements.chart.width !== pixelWidth) elements.chart.width = pixelWidth;
+  if (elements.chart.height !== pixelHeight) elements.chart.height = pixelHeight;
+  chart.setTransform(ratio, 0, 0, ratio, 0, 0);
+  const left = 12;
+  const right = width - (width < 450 ? 56 : 71);
+  const top = 16;
+  const bottom = height - 31;
+  timeBounds = [left, right];
+  const span = selected.end - selected.startOffset;
+  const x = time => left + (time - selected.startOffset) / span * (right - left);
+  const allValues = selected.candles.flatMap(([, , high, low]) => [high, low])
+    .concat(frames.map(frame => frame.price));
+  const lo = Math.min(...allValues);
+  const hi = Math.max(...allValues);
+  const pad = Math.max((hi - lo) * .10, .18);
+  const low = lo - pad;
+  const high = hi + pad;
+  const y = price => bottom - (price - low) / (high - low) * (bottom - top);
+  const isBuy = selected.side === "buy";
+
+  function line(x1, y1, x2, y2, color, thickness = 1) {
+    chart.beginPath();
+    chart.moveTo(x1, y1);
+    chart.lineTo(x2, y2);
+    chart.strokeStyle = color;
+    chart.lineWidth = thickness;
+    chart.stroke();
+  }
+
+  chart.fillStyle = colors.night;
+  chart.fillRect(0, 0, width, height);
+  const active = frames.filter(frame => frame.time <= cursor);
+  const candles = selected.candles.filter(([time]) => time <= cursor);
+  const averageFrames = active.filter(frame => frame.kind !== "out");
+  const last = active.at(-1);
+  const mark = priceObservation(last, candles.at(-1));
+
+  chart.save();
+  chart.beginPath();
+  chart.rect(left - 5, top - 5, right - left + 10, bottom - top + 10);
+  chart.clip();
+  averageFrames.forEach((frame, index) => {
+    const until = averageFrames[index + 1]?.time ?? cursor;
+    const px = x(frame.time);
+    const py = y(frame.average);
+    const duration = x(until) - px;
+    chart.fillStyle = colors[isBuy ? "with-zone" : "against-zone"];
+    chart.fillRect(px, top, duration, py - top);
+    chart.fillStyle = colors[isBuy ? "against-zone" : "with-zone"];
+    chart.fillRect(px, py, duration, bottom - py);
+  });
+
+  const tickCount = 4;
+  for (let index = 0; index <= tickCount; index += 1) {
+    const value = low + (high - low) * index / tickCount;
+    const py = y(value);
+    line(left, py, right, py, colors["chart-grid"]);
+  }
+
+  const candleWidth = Math.max(1, Math.min(13, (x(900) - x(0)) * .57));
+  candles.forEach(([time, open, max, min, close]) => {
+    const px = x(time - 450);
+    const color = time <= 0 ? colors.prior : colors[close >= open ? "up" : "down"];
+    line(px, y(max), px, y(min), color);
+    chart.fillStyle = color;
+    chart.fillRect(px - candleWidth / 2, Math.min(y(open), y(close)), candleWidth, Math.max(1, Math.abs(y(open) - y(close))));
+  });
+  for (let index = 1; index < candles.length; index += 1) {
+    const [previous, , , , a] = candles[index - 1];
+    const [time, , , , b] = candles[index];
+    if (time - previous <= 900) line(x(previous - 450), y(a), x(time - 450), y(b), colors.trace, 1.25);
+  }
+
+  averageFrames.forEach((frame, index) => {
+    const next = averageFrames[index + 1];
+    const until = next?.time ?? cursor;
+    const py = y(frame.average);
+    line(x(frame.time), py, x(until), py, colors.entry, 1.75);
+    if (next) line(x(until), py, x(until), y(next.average), colors.entry, 1.75);
+  });
+
+  line(x(cursor), top, x(cursor), bottom, colors["chart-note"]);
+  const printedExits = new Set();
+  active.forEach(frame => {
+    const px = x(frame.time);
+    const py = y(frame.price);
+    if (frame.kind === "open") {
+      chart.beginPath();
+      chart.moveTo(px, py - 5);
+      chart.lineTo(px + 5, py);
+      chart.lineTo(px, py + 5);
+      chart.lineTo(px - 5, py);
+      chart.closePath();
+      chart.fillStyle = colors.entry;
+      chart.fill();
+    } else if (frame.kind === "add") {
+      line(px - 4, py, px + 4, py, colors.entry, 1.7);
+      line(px, py - 4, px, py + 4, colors.entry, 1.7);
+    } else {
+      const point = frame.time + "/" + frame.price;
+      if (printedExits.has(point)) return;
+      printedExits.add(point);
+      line(px - 4, py - 4, px + 4, py + 4, colors.exit, 1.7);
+      line(px - 4, py + 4, px + 4, py - 4, colors.exit, 1.7);
+    }
+  });
+  if (mark.isCandle) {
+    const px = x(mark.time - 450);
+    const sign = (mark.price - last.average) * (isBuy ? 1 : -1);
+    chart.beginPath();
+    chart.arc(px, y(mark.price), 3.5, 0, Math.PI * 2);
+    chart.fillStyle = cursor >= selected.end ? colors.trace : colors[sign >= 0 ? "with" : "against"];
+    chart.fill();
+  }
+  chart.restore();
+
+  chart.font = "11px " + font;
+  chart.textBaseline = "middle";
+  chart.fillStyle = colors["chart-note"];
+  chart.textAlign = "left";
+  for (let index = 0; index <= tickCount; index += 1) {
+    const value = low + (high - low) * index / tickCount;
+    chart.fillText(value.toLocaleString("en-US", { maximumFractionDigits: 1 }), right + 7, y(value));
+  }
+  const timeTicks = width < 460 ? 2 : 4;
+  for (let index = 0; index <= timeTicks; index += 1) {
+    const step = selected.startOffset + span * index / timeTicks;
+    const label = span > 86400 ? timeLabel(step, true).slice(0, -3) : timeLabel(step).slice(0, 5);
+    chart.textAlign = index === 0 ? "left" : index === timeTicks ? "right" : "center";
+    chart.fillText(label, x(step), height - 12);
+  }
+}
+
+function update() {
+  const at = Math.round(cursor);
+  const active = frames.findLast(frame => frame.time <= cursor);
+  const close = selected.candles.findLast(([end]) => end <= cursor);
+  const mark = priceObservation(active, close);
+  const final = cursor === selected.end;
+  const advantage = (mark.price - active.average) * (selected.side === "buy" ? 1 : -1);
+  let label = "Pada purata entry";
+  let tone = "neutral";
+  if (final) {
+    label = selected.stopout ? "Stop-out" : "Bakul ditutup";
+    tone = selected.stopout ? "against" : "with";
+  } else if (Math.abs(advantage) >= .0005) {
+    tone = advantage > 0 ? "with" : "against";
+    label = advantage > 0 ? "Harga memihak" : "Harga melawan";
+  }
+  elements.state.dataset.tone = tone;
+  elements.state.textContent = label;
+  elements.step.disabled = final;
+  elements.scrub.value = at;
+  elements.scrub.setAttribute("aria-valuetext", timeLabel(at, true) + " UTC");
+  elements.clock.dateTime = new Date((selected.start + at) * 1000).toISOString();
+  elements.clock.textContent = timeLabel(at, true);
+  elements["mark-label"].textContent = mark.label;
+  elements.mark.textContent = prices.format(mark.price);
+  elements.mark.title = timeLabel(mark.time, true) + " UTC";
+  elements.average.textContent = prices.format(active.average);
+  elements.volume.textContent = (active.lots / 100).toFixed(2) + " lot";
+  elements.layers.textContent = String(active.recovery);
+  const sign = selected.net < 0 ? "−" : "+";
+  elements.result.textContent = final ? sign + "US$" + Math.abs(selected.net).toFixed(4) : "—";
+  draw();
+}
+
+function stop() {
+  cancelAnimationFrame(frameRequest);
+  frameRequest = 0;
+  elements.play.textContent = cursor === selected.end ? "Ulang" : "Main";
+}
+
+function seek(time) {
+  cursor = Math.max(0, Math.min(time, selected.end));
+  stop();
+  update();
+}
+
+function advance(time) {
+  if (previousTime) {
+    // Compress every basket to roughly 18 seconds at 1×.
+    const increment = (time - previousTime) * selected.end * Number(elements.speed.value) / 18000;
+    playPosition = Math.min(selected.end, playPosition + increment);
+    const next = reducedMotion.matches ? milestones.findLast(time => time <= playPosition) : playPosition;
+    if (next > cursor) {
+      cursor = next;
+      update();
+    }
+  }
+  previousTime = time;
+  if (cursor === selected.end) {
+    stop();
+  } else {
+    frameRequest = requestAnimationFrame(advance);
+  }
+}
+
+function selectCase(basket) {
+  if (selected) stop();
+  selected = basket;
+  frames = makeFrames(basket);
+  milestones = [...new Set(frames.map(frame => frame.time)
+    .concat(basket.candles.map(([time]) => time).filter(time => time > 0)))].sort((a, b) => a - b);
+  elements["case-title"].textContent = basket.label;
+  elements["case-note"].textContent = basket.note;
+  elements["deal-source"].href = basket.source;
+  elements.scrub.max = basket.end;
+  elements.start.textContent = timeLabel(0);
+  elements.end.textContent = timeLabel(basket.end);
+  Array.from(elements.cases.children).forEach(button => {
+    button.setAttribute("aria-pressed", String(button.dataset.case === basket.id));
+  });
+  elements["fill-list"].replaceChildren(...frames.map(frame => {
+    const row = document.createElement("tr");
+    const action = frame.kind === "open" ? "Entry " + basket.side.toUpperCase()
+      : frame.kind === "add" ? "Recovery " + frame.recovery
+      : basket.stopout ? "Stop-out" : "Tutup";
+    const jump = document.createElement("button");
+    jump.type = "button";
+    jump.textContent = timeLabel(frame.time, true);
+    jump.setAttribute("aria-label", action + " pada " + jump.textContent + " UTC");
+    jump.addEventListener("click", () => seek(frame.time));
+    row.insertCell().append(jump);
+    row.insertCell().textContent = action;
+    row.insertCell().textContent = prices.format(frame.price);
+    row.insertCell().textContent = frame.volume.toFixed(2);
+    return row;
+  }));
+  seek(0);
+}
+
+cases.forEach(basket => {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "case";
+  button.dataset.case = basket.id;
+  const label = document.createElement("strong");
+  label.textContent = basket.label;
+  const date = document.createElement("span");
+  date.textContent = basket.date;
+  button.append(label, date);
+  button.addEventListener("click", () => {
+    history.replaceState(null, "", "#" + basket.id);
+    selectCase(basket);
+  });
+  elements.cases.append(button);
+});
+
+elements.play.addEventListener("click", () => {
+  if (frameRequest) return stop();
+  if (cursor === selected.end) seek(0);
+  previousTime = 0;
+  playPosition = cursor;
+  elements.play.textContent = "Jeda";
+  frameRequest = requestAnimationFrame(advance);
+});
+elements.step.addEventListener("click", () => seek(milestones.find(time => time > cursor) ?? selected.end));
+elements.reset.addEventListener("click", () => seek(0));
+elements.scrub.addEventListener("input", () => seek(Number(elements.scrub.value)));
+elements.chart.addEventListener("click", event => {
+  const x = event.clientX - elements.chart.getBoundingClientRect().left;
+  const [left, right] = timeBounds;
+  const proportion = (x - left) / (right - left);
+  seek(Math.round(selected.startOffset + proportion * (selected.end - selected.startOffset)));
+});
+document.addEventListener("visibilitychange", () => { if (document.hidden) stop(); });
+window.addEventListener("hashchange", () => {
+  const basket = cases.find(item => item.id === location.hash.slice(1));
+  if (basket && basket !== selected) selectCase(basket);
+});
+
+elements.replay.hidden = false;
+selectCase(cases.find(basket => basket.id === location.hash.slice(1)) ?? cases[0]);
+new ResizeObserver(draw).observe(elements.chart);
+</script>
+</body>
+</html>

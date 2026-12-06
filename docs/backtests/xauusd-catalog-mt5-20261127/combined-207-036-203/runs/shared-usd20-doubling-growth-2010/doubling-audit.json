@@ -1,0 +1,202 @@
+{
+  "status": "verified",
+  "variant": "doubling-growth",
+  "native_report_status": "completed",
+  "archive_sha256": "f1009522e9db962ccc06468e9aa0f34eb28e468ce5a685272a0c5c20bc2dc764",
+  "ticks": 521892284,
+  "opening_orders": 4396,
+  "closing_deals": 4396,
+  "l4_h1_short_orders": 0,
+  "h4_growth_orders": 588,
+  "maximum_h4_buy_lot": "51.2",
+  "symbol_maximum_lot": "100",
+  "first_h4_buy_by_lot": {
+    "0.1": {
+      "order": 4,
+      "utc": "2010.01.04 09:34:09",
+      "pre_entry_balance_usd": "20.00"
+    },
+    "0.2": {
+      "order": 78,
+      "utc": "2010.02.19 17:26:50",
+      "pre_entry_balance_usd": "41.727"
+    },
+    "0.4": {
+      "order": 411,
+      "utc": "2010.11.30 13:35:51",
+      "pre_entry_balance_usd": "81.9752"
+    },
+    "0.8": {
+      "order": 750,
+      "utc": "2011.08.07 22:12:32",
+      "pre_entry_balance_usd": "163.8316"
+    },
+    "1.6": {
+      "order": 1069,
+      "utc": "2012.02.28 16:55:49",
+      "pre_entry_balance_usd": "346.8829"
+    },
+    "3.2": {
+      "order": 4455,
+      "utc": "2020.07.29 18:48:58",
+      "pre_entry_balance_usd": "686.6239"
+    },
+    "6.4": {
+      "order": 6161,
+      "utc": "2023.12.01 15:22:20",
+      "pre_entry_balance_usd": "1305.0373"
+    },
+    "12.8": {
+      "order": 6601,
+      "utc": "2024.08.14 08:44:08",
+      "pre_entry_balance_usd": "2597.7517"
+    },
+    "25.6": {
+      "order": 7630,
+      "utc": "2026.01.09 15:09:49",
+      "pre_entry_balance_usd": "5398.5667"
+    },
+    "51.2": {
+      "order": 8000,
+      "utc": "2026.03.31 01:41:14",
+      "pre_entry_balance_usd": "10644.8691"
+    }
+  },
+  "net_after_cost_usd": "6262.9968",
+  "final_balance_after_cost_usd": "6282.9968",
+  "closing_cost_usd": "372.288",
+  "net_after_cost_usd_by_strategy": {
+    "036": "195.4697",
+    "203": "147.8371",
+    "207": "5919.6900"
+  },
+  "positive_months": 113,
+  "observed_months": 202,
+  "equity_drawdown_relative": "46.86% (548 017.32)",
+  "equity_drawdown_maximal": "548 017.32 (46.86%)",
+  "stopout_closes": 0,
+  "minimum_realized_balance_after_cost_usd": "20",
+  "maximum_realized_cash_loss_after_cost_usd": "4748.2305",
+  "maximum_realized_cash_loss_at_utc": "2026.10.06 11:51:51",
+  "maximum_realized_drawdown_after_cost_pct": "44.8949",
+  "maximum_realized_drawdown_at_utc": "2015.05.20 06:40:58",
+  "peak_concurrent_lots": "51.40",
+  "peak_concurrent_lots_at_utc": "2026.03.31 01:41:14",
+  "opening_orders_by_side_and_lot": [
+    {
+      "strategy": "036",
+      "lane": "BUY_NT_BarClose",
+      "side": "buy",
+      "lots": {
+        "0.1": 234
+      }
+    },
+    {
+      "strategy": "036",
+      "lane": "SELL_NT_BarClose",
+      "side": "sell",
+      "lots": {
+        "0.1": 7
+      }
+    },
+    {
+      "strategy": "203",
+      "lane": "S36-KAMA-LONG",
+      "side": "buy",
+      "lots": {
+        "0.1": 157,
+        "0.03": 45
+      }
+    },
+    {
+      "strategy": "203",
+      "lane": "S36-KAMA-SHORT",
+      "side": "sell",
+      "lots": {
+        "0.1": 150,
+        "0.03": 41
+      }
+    },
+    {
+      "strategy": "207",
+      "lane": "Lizard_L0_D1",
+      "side": "buy",
+      "lots": {
+        "0.1": 156
+      }
+    },
+    {
+      "strategy": "207",
+      "lane": "Lizard_L0_D1",
+      "side": "sell",
+      "lots": {
+        "0.1": 118
+      }
+    },
+    {
+      "strategy": "207",
+      "lane": "Lizard_L1_D1",
+      "side": "buy",
+      "lots": {
+        "0.1": 359
+      }
+    },
+    {
+      "strategy": "207",
+      "lane": "Lizard_L1_D1",
+      "side": "sell",
+      "lots": {
+        "0.1": 342
+      }
+    },
+    {
+      "strategy": "207",
+      "lane": "Lizard_L3_H4",
+      "side": "buy",
+      "lots": {
+        "0.1": 5,
+        "0.2": 22,
+        "0.4": 28,
+        "0.8": 125,
+        "1.6": 144,
+        "3.2": 106,
+        "6.4": 34,
+        "12.8": 65,
+        "25.6": 55,
+        "51.2": 4
+      }
+    },
+    {
+      "strategy": "207",
+      "lane": "Lizard_L3_H4",
+      "side": "sell",
+      "lots": {
+        "0.1": 565
+      }
+    },
+    {
+      "strategy": "207",
+      "lane": "Lizard_L4_H1",
+      "side": "buy",
+      "lots": {
+        "0.1": 737
+      }
+    },
+    {
+      "strategy": "207",
+      "lane": "Lizard_L5_H1",
+      "side": "buy",
+      "lots": {
+        "0.1": 470
+      }
+    },
+    {
+      "strategy": "207",
+      "lane": "Lizard_L5_H1",
+      "side": "sell",
+      "lots": {
+        "0.1": 427
+      }
+    }
+  ]
+}

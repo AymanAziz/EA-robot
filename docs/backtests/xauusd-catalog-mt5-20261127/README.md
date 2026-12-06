@@ -1,28 +1,25 @@
-# Gabungan 3 EA XAUUSD
+# Kajian XAUUSD EA Robot
 
-Buka [Banding Mudah](XAUUSD-Gabungan-3-EA-Banding-Mudah.html) dalam pelayar. Selepas memuat turun atau mengklon repositori, buka fail HTML itu terus melalui `file://`. Kekalkan folder `combined-207-036-203` di sebelah fail HTML supaya graf dan pautan data berfungsi.
+Buka **XAUUSD-Backtest-Explorer.html** daripada pakej Explorer yang dimuat turun dan diekstrak. Halaman itu mengandungi 838 EA bagi ujian 60 bulan, paparan ujian 12 bulan, perbandingan grouped recovery dan tiga versi EA gabungan.
 
-Tiga versi diuji dalam MT5 dari **1 Januari 2010 hingga 31 Oktober 2026 (UTC)**. Tarikh akhir eksklusif ialah 1 November 2026. Setiap versi bermula dengan US$20 pada XAUUSD dengan kelewatan 500 ms. Baki dan untung rugi mengambil kira kos tambahan US$0.10 setiap auns semasa penutupan. Amaun susut nilai dalam ringkasan MT5 dinyatakan dalam sen AS.
+## Replay gabungan dengan carry baki
 
-- Asal · [Bulanan](combined-207-036-203/runs/shared-usd20-2010/monthly.csv) · [Tahunan](combined-207-036-203/runs/shared-usd20-2010/annual.csv) · [Ringkasan MT5](combined-207-036-203/runs/shared-usd20-2010/summary.json)
-- Baharu · [Bulanan](combined-207-036-203/runs/shared-usd20-targeted-growth-2010/monthly.csv) · [Tahunan](combined-207-036-203/runs/shared-usd20-targeted-growth-2010/annual.csv) · [Ringkasan MT5](combined-207-036-203/runs/shared-usd20-targeted-growth-2010/summary.json)
-- Gandaan · [Bulanan](combined-207-036-203/runs/shared-usd20-doubling-growth-2010/monthly.csv) · [Tahunan](combined-207-036-203/runs/shared-usd20-doubling-growth-2010/annual.csv) · [Ringkasan MT5](combined-207-036-203/runs/shared-usd20-doubling-growth-2010/summary.json)
+EA-207, EA-036 dan EA-203 menggunakan satu akaun simulasi jenis hedging bagi setiap versi. Modal US$20 didepositkan sekali pada Jan 2010. Baki diteruskan hingga Okt 2026. Asal dan ulangan bagi setiap versi menggunakan 521,892,284 tick daripada arkib, kelewatan 500 ms dan kos tambahan US$0.10 setiap auns.
 
-Model unjuran menggunakan data bulanan dari November 2021 hingga Oktober 2026 untuk mensimulasikan 12 bulan.
+| Versi | Baki akhir selepas kos | Untung bersih | Drawdown ekuiti | Bulan untung | Stop-out dalam kedua-dua pusingan |
+|---|---:|---:|---:|---:|---:|
+| Lama | US$857.94 | US$837.94 | 31.17% | 123/202 | 0 / 0 |
+| Baharu | US$907.79 | US$887.79 | 26.53% | 133/202 | 0 / 0 |
+| Gandaan | US$6,283.00 | US$6,263.00 | 46.86% | 113/202 | 0 / 0 |
 
-## Ujian semula MT5
+Ujian yang bermula semula dengan US$20 untuk setiap tempoh mencatat stop-out dalam empat daripada enam kes bagi setiap pusingan. Versi Lama terhenti dalam 2019–2020. Ketiga-tiga versi terhenti dalam Apr–Okt 2026. Pakej gabungan menyertakan lejar simulasi, rekod bulanan dan tahunan serta petikan bukti MT5.
 
-Enam ujian berasingan bermula dengan US$20 dalam akaun simulasi hedging. Kelewatan ialah 500 ms. Baki akhir termasuk caj tambahan US$0.10 seauns semasa penutupan.
+## Pakej data
 
-| Tempoh diminta (UTC) | Versi | Baki akhir | DD ekuiti MT5 | Keputusan |
-|---|---|---:|---:|---|
-| Jan 2019–Dis 2020 | Lama | −US$1.63 | 100.94% | Stop-out 2019-09-04 |
-| Jan 2019–Dis 2020 | Baharu | US$30.58 | 62.38% | Selesai |
-| Jan 2019–Dis 2020 | Gandaan | US$30.80 | 62.38% | Selesai |
-| Apr–Okt 2026 | Lama | −US$1.09 | 101.30% | Stop-out 2026-05-04 |
-| Apr–Okt 2026 | Baharu | −US$0.56 | 99.98% | Stop-out 2026-05-04 |
-| Apr–Okt 2026 | Gandaan | −US$0.56 | 99.98% | Stop-out 2026-05-04 |
+- [Explorer untuk dibuka di Mac](<https://github.com/AymanAziz/EA-robot/releases/download/trade-research-20261206/xauusd-explorer.zip>)
+- [Ujian asal dan ulangan gabungan](<https://github.com/AymanAziz/EA-robot/releases/download/trade-research-20261206/xauusd-combined-evidence.zip>)
+- [Katalog 838 EA · data 60 bulan](<https://github.com/AymanAziz/EA-robot/releases/download/trade-research-20261206/xauusd-catalogue-60m-structured.zip>)
+- [Katalog · data 12 bulan](<https://github.com/AymanAziz/EA-robot/releases/download/trade-research-20261206/xauusd-catalogue-12m-structured.zip>)
+- [Grouped recovery](<https://github.com/AymanAziz/EA-robot/releases/download/trade-research-20261206/xauusd-grouped-recovery-structured.zip>)
 
-Stop-out menamatkan ujian lebih awal. Baki dan drawdown bagi baris tersebut merangkumi tempoh sehingga ia terhenti. Ujian ini menggunakan deposit baharu bagi setiap tempoh, sementara replay 2010–2026 membawa baki ke hadapan.
-
-[Muat turun enam keputusan dengan liputan tick (CSV)](combined-207-036-203/retest-results.csv)
+Salinan awam berisi hasil kajian, data turunan, pautan kod sumber asal dan lejar simulasi terpilih. Resit JSON mengekalkan SHA-256 arkib MT5 asal sebagai rekod provenance. Pakej terbitan menggunakan manifest SHA-256 sendiri.

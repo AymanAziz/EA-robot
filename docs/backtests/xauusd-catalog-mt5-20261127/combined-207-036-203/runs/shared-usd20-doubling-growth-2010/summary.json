@@ -1,52 +1,281 @@
 {
-  "schema_version": 1,
-  "version": "doubling-growth",
-  "native_replay": {
-    "status": "completed",
-    "full_window_verified": true,
-    "symbol": "XAUUSD",
-    "chart_timeframe": "H1",
-    "start_utc": "2010-01-01",
-    "end_utc_exclusive": "2026-11-01",
-    "initial_balance_usd": "20.00",
-    "execution_delay_ms": 500,
-    "tick_count": 521892284,
-    "history_quality": "100% real ticks",
-    "estimated_closing_cost_usd_per_ounce": "0.10"
+  "status": "completed",
+  "full_window_verified": true,
+  "expected_tick_count": 521892284,
+  "native_net_usd": "6635.2848",
+  "net_after_cost_usd": "6262.9968",
+  "extra_cost_usd": "372.2880",
+  "final_balance_after_cost_usd": "6282.9968",
+  "minimum_realized_balance_at_month_end_usd": "31.2418",
+  "minimum_realized_balance_after_cost_usd": "20",
+  "first_nonpositive_balance_after_cost_utc": null,
+  "observed_months": 202,
+  "positive_months": 113,
+  "stopout_closes": 0,
+  "last_stopout_utc": null,
+  "first_deal_utc": "2010.01.04 08:02:41",
+  "last_deal_utc": "2026.10.30 12:01:07",
+  "deal_counts": {
+    "buy_in": 2746,
+    "sell_out": 2746,
+    "sell_in": 1650,
+    "buy_out": 1650,
+    "stopout": 0
   },
-  "metrics": {
-    "native_net_before_additional_cost_usd": "6635.2848",
-    "additional_closing_cost_usd": "372.2880",
-    "net_after_cost_usd": "6262.9968",
-    "final_balance_after_cost_usd": "6282.9968",
-    "minimum_month_end_balance_after_cost_usd": "31.2418",
-    "minimum_realized_balance_after_cost_usd": "20",
-    "observed_months": 202,
-    "positive_months": 113,
-    "closed_trades": 4396,
-    "stopout_closes": 0,
-    "native_profit_factor": "1.42",
-    "native_equity_drawdown_relative": {
-      "percent": "46.86",
-      "amount_us_cents": "548017.32"
+  "report_timestamp_inversions": 0,
+  "closes": 4396,
+  "estimated_cost_per_ounce_usd": "0.10",
+  "Initial Deposit": "2 000.00",
+  "History Quality": "100% real ticks",
+  "Ticks": "521892284",
+  "Total Net Profit": "663 528.48",
+  "Equity Drawdown Maximal": "548 017.32 (46.86%)",
+  "Equity Drawdown Relative": "46.86% (548 017.32)",
+  "Profit Factor": "1.42",
+  "Total Trades": "4396",
+  "Expert": "Combined2070362031796548647764113000",
+  "Symbol": "NyaoGoldUTC",
+  "Period": "H1 (2010.01.01 - 2026.11.01)",
+  "Currency": "USD",
+  "Leverage": "1:3000",
+  "Balance Drawdown Relative": "41.88% (461 205.05)",
+  "Margin Level": "13453.62%",
+  "requested_start_utc": "2010-01-01",
+  "requested_end_utc_exclusive": "2026-11-01",
+  "mode": "all",
+  "variant": "doubling-growth",
+  "symbol": "NyaoGoldUTC",
+  "timeframe": "H1",
+  "delay_ms": 500,
+  "run_finished_utc": "2026-12-06T09:36:13.045993+00:00",
+  "source": {
+    "compiled_utc": "2026-12-06T09:16:31.355541+00:00",
+    "source_sha256": "79aea55ff90eeb8c6b575774283512ca1568606c0c15da9f7eee9d1aa467f093",
+    "preset_sha256": "550ed2ee351da3ce362f9a0bdb1167b3fa43383b5535e392df0f64156a510b8a",
+    "binary_sha256": "f4967367823777eee7681a8efb4c5a0f16588398fea2444b556215cbb161016c"
+  },
+  "quote_history": {
+    "method": "verified_historical_ticks_and_catalogue_tape",
+    "import_receipt_sha256": "02bb8face3ac3a9015b225a327667c960f7dd3b7aaa14e301199fad690912a3b",
+    "catalogue_import_receipt_sha256": "ed1b7ea2f52ade7bf8789ea98010733742ccce3bc5872aaf5c9a03daa19b6de2"
+  },
+  "warmup": {
+    "tester_init": {
+      "symbol": "NyaoGoldUTC",
+      "chart": "PERIOD_H1",
+      "balance": "2000.00",
+      "margin_mode": "ACCOUNT_MARGIN_MODE_RETAIL_HEDGING",
+      "contract": "100.00000000",
+      "lot_min": "0.01000000",
+      "lot_step": "0.01000000"
     },
-    "native_equity_drawdown_maximal": {
-      "percent": "46.86",
-      "amount_us_cents": "548017.32"
-    },
-    "native_balance_drawdown_relative": {
-      "percent": "41.88",
-      "amount_us_cents": "461205.05"
+    "agent_d1": [
+      [
+        313,
+        "2009.01.01 00:00",
+        "2009.12.31 00:00"
+      ]
+    ]
+  },
+  "symbol_audit": {
+    "trade_symbols": [
+      "NyaoGoldUTC"
+    ],
+    "order_symbols": [
+      "NyaoGoldUTC"
+    ],
+    "tick_symbols": [
+      "NyaoGoldUTC"
+    ],
+    "history_symbols": [
+      "NyaoGoldUTC"
+    ],
+    "non_xauusd_symbols": [],
+    "passed": true
+  },
+  "settings": {
+    "ArchiveSymbol": "NyaoGoldUTC",
+    "RunEA207": "true",
+    "RunEA036": "true",
+    "RunEA203": "true",
+    "GrowthBlockH1L4Sell": "true",
+    "GrowthLotDoublingFactor": "2.0",
+    "E207_InpPresetMode": "0",
+    "E207_InpLotSize": "0.1",
+    "E207_InpBaseMagic": "140000",
+    "E207_InpSlippage": "30",
+    "E207_InpMaxSpread": "5.0",
+    "E207_InpEnableLane0": "true",
+    "E207_InpL0_LeftBars": "24",
+    "E207_InpL0_RightBars": "3",
+    "E207_InpL0_MaxSearch": "105",
+    "E207_InpL0_OffsetBuy": "-2.75",
+    "E207_InpL0_OffsetSell": "-2.75",
+    "E207_InpL0_SL": "61.0",
+    "E207_InpL0_TP": "14.5",
+    "E207_InpL0_TrailAct": "10.0",
+    "E207_InpL0_TrailDist": "18.0",
+    "E207_InpEnableLane1": "true",
+    "E207_InpL1_LeftBars": "15",
+    "E207_InpL1_RightBars": "3",
+    "E207_InpL1_MaxSearch": "230",
+    "E207_InpL1_OffsetBuy": "-1.7",
+    "E207_InpL1_OffsetSell": "-1.7",
+    "E207_InpL1_SL": "10.0",
+    "E207_InpL1_TP": "41.0",
+    "E207_InpL1_TrailAct": "5.0",
+    "E207_InpL1_TrailDist": "4.5",
+    "E207_InpEnableLane3": "true",
+    "E207_InpL3_LeftBars": "12",
+    "E207_InpL3_RightBars": "8",
+    "E207_InpL3_MaxSearch": "90",
+    "E207_InpL3_OffsetBuy": "-0.4",
+    "E207_InpL3_OffsetSell": "-1.0",
+    "E207_InpL3_SL": "8.0",
+    "E207_InpL3_TP": "49.0",
+    "E207_InpL3_TrailAct": "8.0",
+    "E207_InpL3_TrailDist": "13.0",
+    "E207_InpEnableLane4": "true",
+    "E207_InpL4_LeftBars": "30",
+    "E207_InpL4_RightBars": "19",
+    "E207_InpL4_MaxSearch": "110",
+    "E207_InpL4_OffsetBuy": "-1.15",
+    "E207_InpL4_OffsetSell": "-1.15",
+    "E207_InpL4_SL": "53.0",
+    "E207_InpL4_TP": "9.27",
+    "E207_InpL4_TrailAct": "5.0",
+    "E207_InpL4_TrailDist": "4.95",
+    "E207_InpEnableLane5": "true",
+    "E207_InpL5_LeftBars": "26",
+    "E207_InpL5_RightBars": "24",
+    "E207_InpL5_MaxSearch": "140",
+    "E207_InpL5_OffsetBuy": "-1.05",
+    "E207_InpL5_OffsetSell": "-1.05",
+    "E207_InpL5_SL": "101.0",
+    "E207_InpL5_TP": "8.24",
+    "E207_InpL5_TrailAct": "5.0",
+    "E207_InpL5_TrailDist": "5.0",
+    "E036_EMA_Period": "67",
+    "E036_SMA_Period": "234",
+    "E036_SignalTF": "15",
+    "E036_MagicNumber": "20260315",
+    "E036_SlippagePoints": "10",
+    "E036_EnableBuy": "true",
+    "E036_EnableSell": "true",
+    "E036_FixedLots": "0.1",
+    "E036_ATR_Period": "20",
+    "E036_ATR_Filter": "79.076",
+    "E036_ATR_TrailMult": "4.4269",
+    "E036_EMA_GapATR_Mult": "2.7282",
+    "E036_BUY_EMA_SlopeThreshold": "0.4753",
+    "E036_EMA_SlopeBars": "18",
+    "E036_SELL_EMA_SlopeThreshold": "2.4457",
+    "E036_MACD_Fast": "25",
+    "E036_MACD_Slow": "31",
+    "E036_MACD_Signal": "12",
+    "E036_UseADXFilter": "true",
+    "E036_ADX_Period": "14",
+    "E036_ADX_MinTrend": "22.0",
+    "E036_UseTimeFilter": "false",
+    "E036_TradeStartHour": "9",
+    "E036_TradeEndHour": "20",
+    "E036_TradeBreakStart": "11",
+    "E036_TradeBreakEnd": "12",
+    "E203_InpBaseLot": "0.1",
+    "E203_InpMonthlyProfitLock": "250.0",
+    "E203_InpHardLossBreaker": "250.0",
+    "E203_InpDefensiveThresh": "120.0",
+    "E203_InpDefensiveMult": "0.25",
+    "E203_InpMagicNumber": "363636",
+    "E203_InpKAMA_Period": "10",
+    "E203_InpFastSpan": "2",
+    "E203_InpSlowSpan": "30",
+    "E203_InpER_Threshold": "0.45",
+    "E203_InpTrendSL_ATR_Mult": "2.0",
+    "E203_InpTrendTP_Ratio": "4.5"
+  },
+  "launch_timing": {
+    "terminal_journal_ready_seconds": 47.839,
+    "tester_dispatch_seconds": 48.847
+  },
+  "archive_receipt": {
+    "archive": "native-evidence.zip",
+    "sha256": "f1009522e9db962ccc06468e9aa0f34eb28e468ce5a685272a0c5c20bc2dc764",
+    "archive_bytes": 13441941,
+    "original_bytes": 23637379,
+    "files": {
+      "Combined2070362031796548647764113000-holding.png": {
+        "bytes": 19646,
+        "sha256": "faea5a25b01c2dcee36d8a3ab89a0044a7b877bcd03008aa7898009fd4e60098"
+      },
+      "Combined2070362031796548647764113000-hst.png": {
+        "bytes": 68809,
+        "sha256": "f5863a944eb3d7f4e884c09443b45c492277f1b40a4a3474da31a0d6c1d20734"
+      },
+      "Combined2070362031796548647764113000-mfemae.png": {
+        "bytes": 40951,
+        "sha256": "344364187a40fbaf99013a98ca6557d0fa490679a8f6a6d3a953ceaddae23f32"
+      },
+      "Combined2070362031796548647764113000.htm": {
+        "bytes": 9074754,
+        "sha256": "1be1a58a419cdf015bbf1bbee61d8dac31fa040f05c202528fc202b0123f0c41"
+      },
+      "Combined2070362031796548647764113000.png": {
+        "bytes": 19076,
+        "sha256": "5fb31a3522a87f717e4dc377de8856d0ba05800ac750e256395a34e41aefd2e9"
+      },
+      "annual.csv": {
+        "bytes": 384,
+        "sha256": "32bc3be0aeb0cb0920dc365af19bbbab654dc9ff96b483d019e68b76b0360c45"
+      },
+      "historical-import-receipt.json": {
+        "bytes": 259335,
+        "sha256": "02bb8face3ac3a9015b225a327667c960f7dd3b7aaa14e301199fad690912a3b"
+      },
+      "monthly.csv": {
+        "bytes": 7841,
+        "sha256": "af1ab5cc6d103bc784d2999971f47e5c8676c817b98342be58719e883e694c2c"
+      },
+      "mt5_deals.csv": {
+        "bytes": 905692,
+        "sha256": "a523d71f64d7edf38e5d3ed88e320ab55de4d67ef64ebd5172211c65debb9fb7"
+      },
+      "mt5_orders.csv": {
+        "bytes": 948725,
+        "sha256": "ff7e884500ee29fa210be2d65d3a7062e71173548ab97cc139a4f7cfd5dec24b"
+      },
+      "settings.ini": {
+        "bytes": 623,
+        "sha256": "305824300e6473312a4be59ca926e5f3d2c9d8bdb795a9b7c8d3552293b8dbfc"
+      },
+      "tester-journal/Agent-127.0.0.1-4511/logs/20261206.log.gz": {
+        "bytes": 5701235,
+        "sha256": "2facae500c2783148eee2e7981e09bb1a02e9c8f25322ab0d3a94cd142c1fc9c"
+      },
+      "tester-journal/console/catalog-wine.log.gz": {
+        "bytes": 1969,
+        "sha256": "11df2c528fc3d2b711aa8b1466cf2dab944de185864b0ca9be483ebb2d12f9c5"
+      },
+      "tester-journal/logs/20261206.log.gz": {
+        "bytes": 6576099,
+        "sha256": "16c2aa9f7e334a255e0a3a320dd2c5778833c523d91d0e4d42ba1808b6d872c0"
+      },
+      "tester-journal/segments.json": {
+        "bytes": 754,
+        "sha256": "780a4e29a9f5a34a90ae625da82cf8ce9e8bd90ebb78f7b0e4f8a1d369299cc1"
+      },
+      "tester.set": {
+        "bytes": 2318,
+        "sha256": "e6e55770f718f00b7eafd198397351a53773883b2d32eaa022363d6c83a2a1a8"
+      },
+      "tester.txt": {
+        "bytes": 1409,
+        "sha256": "5c10dcf1627f443208f9ffc1e7a39141fd0cdc4a33d7b79b3efae75acc49e308"
+      },
+      "xauusd-only.sb": {
+        "bytes": 7759,
+        "sha256": "0daf38908a560aba4b81b34a9d79ede569b5b9093a6e3601ef4a18dd622e880d"
+      }
     }
-  },
-  "sizing_audit": {
-    "status": "verified",
-    "opening_orders": 4396,
-    "l4_h1_short_orders": 0,
-    "l3_h4_buy_orders_with_sizing_receipt": 588,
-    "maximum_h4_buy_lot": "51.2",
-    "peak_concurrent_lots": "51.40",
-    "maximum_realized_cash_loss_after_cost_usd": "4748.2305",
-    "maximum_realized_drawdown_after_cost_pct": "44.8949"
   }
 }

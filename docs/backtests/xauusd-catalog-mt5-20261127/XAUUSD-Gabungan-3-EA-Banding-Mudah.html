@@ -67,7 +67,7 @@ main { display: grid; gap: 20px; padding-block: 28px 48px; }
 canvas { display: block; width: 100%; }
 #cmp-history-chart, #cmp-forecast-chart { height: clamp(220px, 35vw, 330px); }
 #cmp-candles { height: clamp(225px, 34vw, 315px); }
-#combined-entry-chart { height: clamp(200px, 30vw, 265px); }
+#combined-entry-chart, #mixed-entry-chart { height: clamp(200px, 30vw, 265px); }
 .actual-events { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 4px; margin: 8px 0 0; padding: 0; list-style: none; }
 .actual-events li { min-width: 0; padding: 6px 8px; border-left: 3px solid var(--series); border-radius: 4px; font-size: .8rem; }
 .actual-events li[aria-current="step"] { background: var(--active); }
@@ -105,6 +105,9 @@ tbody th { font-weight: 625; }
 .method-card.is-active { background: var(--active); border-color: var(--series); }
 .flow-target { padding: 8px 12px; border-radius: 6px; background: var(--forest); color: var(--on-forest); }
 .flow-target strong { margin-right: 8px; }
+.entry-proof { display: grid; gap: 10px; padding-top: 12px; border-top: 1px solid var(--line); }
+.entry-figure { display: grid; gap: 6px; }
+#mixed-entry-exposure { color: var(--forest); font-weight: 700; }
 summary { cursor: pointer; font-weight: 650; }
 details > div { margin-top: 8px; }
 .techniques { display: grid; gap: 8px; }
@@ -143,17 +146,18 @@ details > div { margin-top: 8px; }
 </head>
 <body>
 <header class="topbar">
-  <div class="shell"><a class="button" href="#banding-baki">Banding baki</a><span class="brand">XAUUSD · Banding Mudah</span></div>
+  <div class="shell"><a class="button" href="XAUUSD-Backtest-Explorer.html#combined-forecast">← Kembali ke Explorer</a><span class="brand">XAUUSD · Banding Mudah</span></div>
 </header>
 <main class="shell">
   <header class="intro">
     <h1>Satu akaun, tiga versi EA</h1>
-    <p>Tiga versi bermula dengan <strong>US$20</strong>. Tengok duit naik, jatuh dan berubah bila saiz lot bertambah.</p>
+    <p><strong>Carry baki.</strong> Setiap versi bermula sekali dengan US$20 dan membawa baki dari satu bulan ke bulan seterusnya.</p>
+    <p class="small">Salinan awam. Pautan bukti membuka pakej mengikut jenis ujian. Cari ID EA atau nama replay di dalam ZIP. <a href="https://github.com/AymanAziz/EA-robot/releases/download/trade-research-20261206/xauusd-combined-evidence.zip">Pakej gabungan</a></p>
     <nav aria-label="Bahagian halaman"><a class="button" href="#banding-baki">Banding baki</a><a class="button" href="#cara-entry">Lihat candle</a><a class="button primary" href="#cuba-modal">Cuba modal</a></nav>
   </header>
 
   <section class="panel" aria-labelledby="banding-baki">
-    <div class="panel-head"><h2 id="banding-baki">Berapa duit yang tinggal?</h2><p class="small">Replay MT5 · Jan 2010–Okt 2026</p></div>
+    <div class="panel-head"><h2 id="banding-baki">Berapa duit yang tinggal?</h2><p class="small">Carry baki · MT5 · Jan 2010–Okt 2026</p></div>
     <div class="panel-body">
       <div class="version-grid">
         <article class="version-card version-lama"><h3>Versi lama</h3><output id="cmp-history-old">US$857.94</output><p class="small">Lot asas 0.10</p></article>
@@ -171,18 +175,46 @@ details > div { margin-top: 8px; }
         <label class="choice small"><input type="checkbox" id="cmp-history-focus" disabled> Fokus pada lama dan baharu</label>
         <p class="small" id="cmp-history-description">Semua bermula pada US$20. Garis menunjukkan baki yang sudah dikira selepas trade ditutup.</p>
       </figure>
+      <p class="small" id="cmp-history-scope">Jadual ini menggunakan replay penuh dengan carry baki. Dalam ujian pendek yang bermula semula dengan US$20, 4 daripada 6 kes kena stop-out. <a href="#bukti-stopout">Lihat bukti ujian pendek</a></p>
       <div class="table-scroll" role="region" aria-label="Perbandingan tiga versi dalam replay MT5" tabindex="0">
-        <table>
+        <table aria-describedby="cmp-history-scope">
           <thead><tr><th scope="col">Metrik</th><th scope="col" class="num">Lama</th><th scope="col" class="num">Baharu</th><th scope="col" class="num">Gandaan</th></tr></thead>
           <tbody>
             <tr><th scope="row">Untung bersih</th><td class="num">+US$837.94</td><td class="num">+US$887.79</td><td class="num">+US$6,263.00</td></tr>
             <tr><th scope="row">Drawdown ekuiti</th><td class="num">31.17%</td><td class="num positive">26.53%</td><td class="num negative">46.86%</td></tr>
             <tr><th scope="row">Kejatuhan ekuiti maksimum (US$)</th><td class="num">66.17</td><td class="num positive">61.67</td><td class="num negative">5,480.17</td></tr>
             <tr><th scope="row">Bulan untung</th><td class="num">123/202</td><td class="num positive">133/202</td><td class="num">113/202</td></tr>
-            <tr><th scope="row">Stop-out</th><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+            <tr><th scope="row">Stop-out · Jan 2010–Okt 2026</th><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
           </tbody>
         </table>
       </div>
+      <details id="bukti-carry-baki" open>
+        <summary>Ulangan carry baki disahkan dalam MT5</summary>
+        <div class="techniques small">
+          <p id="carry-retest-status">Kedua-dua pusingan sepadan bagi ketiga-tiga versi. Setiap ujian bermula dengan satu deposit US$20 dan memproses 521,892,284 tick. Lejar mengesahkan 202 bulan bersambung dari Jan 2010 hingga Okt 2026.</p>
+          <div class="table-scroll" role="region" aria-label="Baki selepas kos dalam replay penuh asal dan ulangan" tabindex="0">
+            <table aria-describedby="carry-retest-status">
+              <thead><tr><th scope="col">Versi</th><th scope="col" class="num">Baki asal</th><th scope="col" class="num">Baki ulangan</th><th scope="col">Stop-out asal / ulangan</th></tr></thead>
+              <tbody>
+                <tr data-carry="shared-usd20-2010"><th scope="row">Lama</th><td class="num">US$857.94</td><td class="num">US$857.94</td><td>0 / 0</td></tr>
+                <tr data-carry="shared-usd20-targeted-growth-2010"><th scope="row">Baharu</th><td class="num">US$907.79</td><td class="num">US$907.79</td><td>0 / 0</td></tr>
+                <tr data-carry="shared-usd20-doubling-growth-2010"><th scope="row">Gandaan</th><td class="num">US$6,283.00</td><td class="num">US$6,283.00</td><td>0 / 0</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Lejar deal, lejar order dan rekod bulanan sepadan bait demi bait. <a href="combined-207-036-203/carry-verification.json" download>Muat turun audit carry baki (JSON)</a></p>
+          <details>
+            <summary>Pakej awam bagi ujian asal dan ulangan</summary>
+            <div class="techniques small">
+              <dl>
+                <dt>Lama</dt><dd class="links"><a href="https://github.com/AymanAziz/EA-robot/releases/download/trade-research-20261206/xauusd-combined-evidence.zip" download>Data asal</a><a href="https://github.com/AymanAziz/EA-robot/releases/download/trade-research-20261206/xauusd-combined-evidence.zip" download>Data ulangan</a></dd>
+                <dt>Baharu</dt><dd class="links"><a href="https://github.com/AymanAziz/EA-robot/releases/download/trade-research-20261206/xauusd-combined-evidence.zip" download>Data asal</a><a href="https://github.com/AymanAziz/EA-robot/releases/download/trade-research-20261206/xauusd-combined-evidence.zip" download>Data ulangan</a></dd>
+                <dt>Gandaan</dt><dd class="links"><a href="https://github.com/AymanAziz/EA-robot/releases/download/trade-research-20261206/xauusd-combined-evidence.zip" download>Data asal</a><a href="https://github.com/AymanAziz/EA-robot/releases/download/trade-research-20261206/xauusd-combined-evidence.zip" download>Data ulangan</a></dd>
+              </dl>
+            </div>
+          </details>
+        </div>
+      </details>
       <p class="notice small"><strong>Drawdown</strong> ialah jarak duit turun dari puncak. Versi gandaan berakhir paling tinggi dalam replay ini dan mengalami kejatuhan paling besar.</p>
       <details>
         <summary>Peraturan lot yang berbeza</summary>
@@ -205,19 +237,26 @@ details > div { margin-top: 8px; }
   </section>
 
   <section class="panel" aria-labelledby="cara-entry">
-    <div class="panel-head"><h2 id="cara-entry">Macam mana robot masuk?</h2><p class="small">Cari signal → Buka posisi → Tutup posisi</p></div>
+    <div class="panel-head">
+      <h2 id="cara-entry">Macam mana robot masuk?</h2>
+      <div class="links"><a class="button" href="#hedging">Lihat 2 SELL + 1 BUY</a><a class="button" href="#bukti-stopout">Bukti stop-out</a></div>
+    </div>
     <div class="panel-body">
       <div class="method-grid">
-        <article class="method-card version-baharu" data-combined-method="207"><h3>EA-207 · Pecah paras</h3><p>Harga lepasi puncak lama, robot cari BUY.</p></article>
-        <article class="method-card version-lama" data-combined-method="036"><h3>EA-036 · Ikut arah</h3><p>Garis laju di atas garis perlahan. Robot periksa kekuatan trend sebelum BUY.</p></article>
-        <article class="method-card version-gandaan" data-combined-method="203"><h3>EA-203 · Belok arah</h3><p>Garis KAMA baru membelok ke atas dan harga di atas EMA 200, robot cari BUY.</p></article>
+        <article class="method-card version-baharu" data-combined-method="207"><h3>EA-207 · Pecah paras</h3><p>Lepasi puncak lama untuk BUY. Pecah paras bawah untuk SELL.</p></article>
+        <article class="method-card version-lama" data-combined-method="036"><h3>EA-036 · Ikut arah</h3><p>Garis laju di atas garis perlahan untuk BUY, di bawah untuk SELL. Trend mesti cukup kuat.</p></article>
+        <article class="method-card version-gandaan" data-combined-method="203"><h3>EA-203 · Belok arah</h3><p>Harga di atas EMA 200 dan KAMA baru menaik untuk BUY. Arah terbalik untuk SELL.</p></article>
       </div>
-      <p class="flow-target"><strong>↓ Satu akaun MT5</strong> Setiap strategi urus posisi sendiri menggunakan ID strategi berasingan.</p>
+      <p class="flow-target"><strong>↓ Satu akaun MT5 hedging</strong> Setiap EA boleh ikut signal sendiri. BUY dan SELL boleh terbuka serentak.</p>
       <div class="method-form">
         <fieldset class="choices"><legend>Pilih cara</legend>
           <label class="choice"><input type="radio" name="cmp-method" value="207" checked> EA-207</label>
           <label class="choice"><input type="radio" name="cmp-method" value="036"> EA-036</label>
           <label class="choice"><input type="radio" name="cmp-method" value="203"> EA-203</label>
+        </fieldset>
+        <fieldset class="choices"><legend>Pilih arah</legend>
+          <label class="choice"><input type="radio" name="cmp-side" value="buy" checked> BUY</label>
+          <label class="choice"><input type="radio" name="cmp-side" value="sell"> SELL</label>
         </fieldset>
         <fieldset class="choices"><legend>Lihat apa jadi</legend>
           <label class="choice"><input type="radio" name="cmp-outcome" value="profit" checked> Untung</label>
@@ -226,19 +265,121 @@ details > div { margin-top: 8px; }
       </div>
       <figure class="chart">
         <figcaption id="cmp-candles-caption">Candle contoh · Satu langkah pada satu masa</figcaption>
-        <canvas id="cmp-candles" role="img" aria-labelledby="cmp-candles-caption" aria-describedby="cmp-method-message">BUY untung jika harga keluar lebih tinggi daripada harga masuk selepas kos. SL menutup posisi apabila harga mencapai paras rugi.</canvas>
+        <canvas id="cmp-candles" role="img" aria-labelledby="cmp-candles-caption" aria-describedby="cmp-method-message">Animasi BUY dan SELL menunjukkan signal, entry dan exit pada candle contoh.</canvas>
         <div class="controls">
           <button class="button primary" type="button" id="cmp-method-play" disabled>Main candle</button>
           <label class="slider small"><span>Langkah candle</span> <input id="cmp-method-step" type="range" min="1" max="4" value="1" disabled></label>
         </div>
         <output id="cmp-method-message" class="method-message" for="cmp-method-step">Cari signal. Harga menghampiri puncak lama.</output>
       </figure>
-      <div class="notice small"><strong>Untung BUY</strong> apabila harga keluar lebih tinggi daripada harga masuk selepas kos. <strong>Untung SELL</strong> apabila harga keluar lebih rendah. <strong>SL</strong> ialah paras hentikan rugi. <strong>TP</strong> ialah sasaran ambil untung.</div>
+      <div class="notice small"><strong>BUY untung</strong> apabila harga naik cukup untuk menampung kos. <strong>SELL untung</strong> apabila harga turun cukup untuk menampung kos. <strong>SL</strong> ialah paras hentikan rugi. <strong>TP</strong> ialah sasaran ambil untung.</div>
+      <section class="entry-proof" aria-labelledby="dua-sell-satu-buy" id="hedging">
+        <h3 id="dua-sell-satu-buy">2 SELL + 1 BUY dalam akaun yang sama</h3>
+        <p class="small">Betul-betul berlaku dalam ketiga-tiga replay, dari <strong>8 Ogos 2024, 18:30:01</strong> hingga <strong>9 Ogos, 06:00:00 UTC</strong>. Setiap EA memegang satu posisi sepanjang pertindihan ini.</p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Tiga posisi yang terbuka serentak dalam versi baharu">
+          <table aria-label="Dua SELL dan satu BUY dalam replay MT5">
+            <thead><tr><th scope="col">EA</th><th scope="col">Arah</th><th scope="col" class="num">Lot</th><th scope="col">Sebab tutup</th><th scope="col" class="num">Untung rugi bersih</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">EA-207 · L5 H1</th><td>SELL</td><td class="num">0.10</td><td>SL</td><td class="num negative">−US$10.30</td></tr>
+              <tr><th scope="row">EA-203 · KAMA H1</th><td>SELL</td><td class="num">0.10</td><td>SL</td><td class="num negative">−US$2.55</td></tr>
+              <tr><th scope="row">EA-036 · Trend M15</th><td>BUY</td><td class="num">0.10</td><td>Trailing SL</td><td class="num negative">−US$0.87</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small"><strong>Arah bersih 0.10 lot SELL</strong> kerana 0.20 lot SELL bertentangan dengan 0.10 lot BUY. Ketiga-tiga posisi tutup pada masa berbeza dan rugi <strong>US$13.72</strong> selepas kos.</p>
+        <details>
+          <summary>Animasi 2 SELL + 1 BUY</summary>
+          <figure class="chart entry-figure">
+            <figcaption id="mixed-entry-caption">Urutan fill sebenar · 5–12 Ogos 2024 UTC</figcaption>
+            <canvas id="mixed-entry-chart" role="img" aria-labelledby="mixed-entry-caption" aria-describedby="mixed-entry-exposure mixed-entry-status">Dua SELL dibuka dahulu, diikuti satu BUY. Garis menghubungkan harga entry dan exit setiap EA.</canvas>
+            <div class="controls">
+              <button class="button primary" type="button" id="mixed-entry-play" disabled>Main entry</button>
+              <label class="slider small"><span>Langkah fill campuran</span> <input id="mixed-entry-scrub" type="range" min="1" max="6" value="1" disabled></label>
+            </div>
+            <output id="mixed-entry-exposure" for="mixed-entry-scrub">1 SELL · 0 BUY masih terbuka dalam contoh ini</output>
+            <output class="small" id="mixed-entry-status" for="mixed-entry-scrub">EA-207 · SELL 0.10 lot</output>
+            <ol class="actual-events" id="mixed-entry-events" aria-label="Enam fill sebenar mengikut urutan masa">
+              <li data-ea="207" data-side="sell" data-price="2368.802" data-event="entry" data-label="EA-207 · SELL 0.10 lot" class="version-baharu"><time datetime="2024-08-05T12:24:33Z">5 Ogos 12:24</time>EA-207 SELL</li>
+              <li data-ea="203" data-side="sell" data-price="2405.061" data-event="entry" data-label="EA-203 · SELL 0.10 lot" class="version-gandaan"><time datetime="2024-08-06T00:00:00Z">6 Ogos 00:00</time>EA-203 SELL</li>
+              <li data-ea="036" data-side="buy" data-price="2425.529" data-event="entry" data-label="EA-036 · BUY 0.10 lot" class="version-lama"><time datetime="2024-08-08T18:30:01Z">8 Ogos 18:30</time>EA-036 BUY</li>
+              <li data-ea="036" data-price="2416.971" data-event="exit" data-label="EA-036 · Trailing SL · −US$0.87" class="version-lama"><time datetime="2024-08-09T06:00:00Z">9 Ogos 06:00</time>EA-036 tutup</li>
+              <li data-ea="203" data-price="2430.028" data-event="exit" data-label="EA-203 · SL · −US$2.55" class="version-gandaan"><time datetime="2024-08-09T10:44:06Z">9 Ogos 10:44</time>EA-203 tutup</li>
+              <li data-ea="207" data-price="2471.073" data-event="exit" data-label="EA-207 · SL · −US$10.30" class="version-baharu"><time datetime="2024-08-12T18:38:28Z">12 Ogos 18:38</time>EA-207 tutup</li>
+            </ol>
+          </figure>
+        </details>
+        <p class="small">Lama membenarkan semua lane EA-207 mencari SELL. Baharu dan Gandaan sekat SELL L4 H1 sahaja. SELL contoh di atas datang daripada L5 H1.</p>
+      </section>
+      <section class="entry-proof" aria-labelledby="bukti-stopout-title" id="bukti-stopout">
+        <h3 id="bukti-stopout-title">Bukti stop-out dalam MT5</h3>
+        <p class="small"><strong>Stop-loss (SL)</strong> menutup posisi bila harga kena paras SL. <strong>Stop-out</strong> ialah penutupan paksa apabila margin akaun terlalu rendah. <a href="https://www.metatrader5.com/en/terminal/help/trading/performing_deals">Rujukan MetaTrader 5</a></p>
+        <p class="small">Dalam replay penuh <strong>Jan 2010–Okt 2026</strong>, setiap versi bermula sekali dengan US$20 dan lengkap <strong>521,892,284 tick</strong> dengan <strong>0 stop-out</strong>. Tiga posisi Ogos 2024 di atas semuanya tutup melalui SL.</p>
+        <p class="notice small" id="bukti-stopout-ringkasan"><strong>4 daripada 6 kes berhenti kerana stop-out dalam kedua-dua pusingan.</strong> Setiap ujian pendek bermula semula dengan US$20. Nombor di lajur Ujian ialah bilangan posisi yang ditutup paksa.</p>
+        <div class="table-scroll" role="region" aria-label="Ujian pertama dan ulangan MT5 dengan modal US$20" tabindex="0">
+          <table aria-describedby="bukti-stopout-ringkasan">
+            <thead><tr><th scope="col">Tempoh · Versi</th><th scope="col">Ujian 1</th><th scope="col">Ujian 2</th><th scope="col">Masa stop-out (UTC)</th><th scope="col" class="num">Tick diproses / dijadualkan</th></tr></thead>
+            <tbody>
+              <tr data-retest="retest-2019-2020-lama"><th scope="row">2019–2020 · Lama</th><td class="negative">Stop-out · 3</td><td class="negative">Stop-out · 3</td><td><time datetime="2019-09-04T17:11:00Z">4 Sep 2019 · 17:11</time></td><td class="num">10,171,975 / 38,744,778</td></tr>
+              <tr data-retest="retest-2019-2020-baharu"><th scope="row">2019–2020 · Baharu</th><td class="positive">Lengkap · 0</td><td class="positive">Lengkap · 0</td><td>—</td><td class="num">38,744,778 / 38,744,778</td></tr>
+              <tr data-retest="retest-2019-2020-gandaan"><th scope="row">2019–2020 · Gandaan</th><td class="positive">Lengkap · 0</td><td class="positive">Lengkap · 0</td><td>—</td><td class="num">38,744,778 / 38,744,778</td></tr>
+              <tr data-retest="retest-2026-apr-oct-lama"><th scope="row">Apr–Okt 2026 · Lama</th><td class="negative">Stop-out · 2</td><td class="negative">Stop-out · 2</td><td><time datetime="2026-05-04T16:20:00Z">4 Mei 2026 · 16:20</time></td><td class="num">7,417,000 / 46,678,775</td></tr>
+              <tr data-retest="retest-2026-apr-oct-baharu"><th scope="row">Apr–Okt 2026 · Baharu</th><td class="negative">Stop-out · 2</td><td class="negative">Stop-out · 2</td><td><time datetime="2026-05-04T19:07:00Z">4 Mei 2026 · 19:07</time></td><td class="num">7,460,327 / 46,678,775</td></tr>
+              <tr data-retest="retest-2026-apr-oct-gandaan"><th scope="row">Apr–Okt 2026 · Gandaan</th><td class="negative">Stop-out · 2</td><td class="negative">Stop-out · 2</td><td><time datetime="2026-05-04T19:07:00Z">4 Mei 2026 · 19:07</time></td><td class="num">7,460,327 / 46,678,775</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <details>
+          <summary>Semak jurnal MT5 dan nombor deal</summary>
+          <div class="techniques small">
+            <p>Tetapan kedua-dua ujian sama. MT5 menggunakan akaun sen jenis hedging, leverage 1:3000 dan tick sebenar daripada arkib XAUUSD (NyaoGoldUTC), dengan kelewatan 500 ms.</p>
+            <p>Pakej awam mengandungi petikan jurnal MT5 dan lejar <code>mt5_deals.csv</code>. Komen <code>so</code> menandakan posisi yang MT5 tutup paksa.</p>
+            <dl>
+              <dt>2019–2020 · Lama</dt><dd>Deal #277, #278, #279 · <code>so -479.84%</code>. Jurnal <code>stop out occurred on 33% of testing interval</code>.</dd>
+              <dt>Apr–Okt 2026 · Lama</dt><dd>Deal #124, #125 · <code>so -155.40%</code>. Jurnal <code>stop out occurred on 15% of testing interval</code>.</dd>
+              <dt>Apr–Okt 2026 · Baharu dan Gandaan</dt><dd>Deal #114, #115 dalam setiap ujian · <code>so 2.13%</code>. Jurnal <code>stop out occurred on 15% of testing interval</code>.</dd>
+            </dl>
+            <p>Lejar deal, lejar order dan rekod bulanan sepadan bait demi bait antara ujian 1 dan 2 bagi semua enam kes. <a href="combined-207-036-203/stopout-verification.json" download>Muat turun audit ulangan (JSON)</a></p>
+            <p>MT5 merekodkan penutupan paksa semasa ujian. Kos tambahan US$0.10 seauns dikira pada lejar selepas ujian selesai.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Pakej awam bagi 12 ujian MT5</summary>
+          <div class="techniques small">
+            <dl>
+              <dt>2019–2020 · Lama</dt><dd class="links"><a href="https://github.com/AymanAziz/EA-robot/releases/download/trade-research-20261206/xauusd-combined-evidence.zip" download>Data ujian 1</a><a href="https://github.com/AymanAziz/EA-robot/releases/download/trade-research-20261206/xauusd-combined-evidence.zip" download>Data ujian 2</a></dd>
+              <dt>2019–2020 · Baharu</dt><dd class="links"><a href="https://github.com/AymanAziz/EA-robot/releases/download/trade-research-20261206/xauusd-combined-evidence.zip" download>Data ujian 1</a><a href="https://github.com/AymanAziz/EA-robot/releases/download/trade-research-20261206/xauusd-combined-evidence.zip" download>Data ujian 2</a></dd>
+              <dt>2019–2020 · Gandaan</dt><dd class="links"><a href="https://github.com/AymanAziz/EA-robot/releases/download/trade-research-20261206/xauusd-combined-evidence.zip" download>Data ujian 1</a><a href="https://github.com/AymanAziz/EA-robot/releases/download/trade-research-20261206/xauusd-combined-evidence.zip" download>Data ujian 2</a></dd>
+              <dt>Apr–Okt 2026 · Lama</dt><dd class="links"><a href="https://github.com/AymanAziz/EA-robot/releases/download/trade-research-20261206/xauusd-combined-evidence.zip" download>Data ujian 1</a><a href="https://github.com/AymanAziz/EA-robot/releases/download/trade-research-20261206/xauusd-combined-evidence.zip" download>Data ujian 2</a></dd>
+              <dt>Apr–Okt 2026 · Baharu</dt><dd class="links"><a href="https://github.com/AymanAziz/EA-robot/releases/download/trade-research-20261206/xauusd-combined-evidence.zip" download>Data ujian 1</a><a href="https://github.com/AymanAziz/EA-robot/releases/download/trade-research-20261206/xauusd-combined-evidence.zip" download>Data ujian 2</a></dd>
+              <dt>Apr–Okt 2026 · Gandaan</dt><dd class="links"><a href="https://github.com/AymanAziz/EA-robot/releases/download/trade-research-20261206/xauusd-combined-evidence.zip" download>Data ujian 1</a><a href="https://github.com/AymanAziz/EA-robot/releases/download/trade-research-20261206/xauusd-combined-evidence.zip" download>Data ujian 2</a></dd>
+            </dl>
+          </div>
+        </details>
+        <details>
+          <summary>Data replay penuh dan deal Ogos 2024</summary>
+          <div class="techniques small">
+            <p>Masuk Apr 2026, replay penuh membawa baki MT5 <strong>US$917.80</strong> (Lama), <strong>US$968.81</strong> (Baharu) dan <strong>US$10,373.30</strong> (Gandaan) sebelum kos tambahan. Rujuk deal #8776 untuk Lama dan #8024 untuk Baharu serta Gandaan.</p>
+            <p>Dalam fail <code>mt5_deals.csv</code>, semak deal mengikut urutan tutup EA-036, EA-203 dan EA-207. Komen asalnya <code>sl 2417.023</code>, <code>sl 2429.976</code> dan <code>sl 2471.039</code>.</p>
+            <div class="links">
+              <a href="https://github.com/AymanAziz/EA-robot/releases/download/trade-research-20261206/xauusd-combined-evidence.zip" download>Lama · #7211, #7212, #7214</a>
+              <a href="https://github.com/AymanAziz/EA-robot/releases/download/trade-research-20261206/xauusd-combined-evidence.zip" download>Baharu · #6593, #6594, #6596</a>
+              <a href="https://github.com/AymanAziz/EA-robot/releases/download/trade-research-20261206/xauusd-combined-evidence.zip" download>Gandaan · #6593, #6594, #6596</a>
+            </div>
+          </div>
+        </details>
+        <details>
+          <summary>Angka stop-out dalam katalog 60 bulan</summary>
+          <div class="techniques small">
+            <p>Dalam laporan katalog 6 Dis 2026, 03:47 UTC, <strong>65 EA individu</strong> berhenti awal. Semakan jurnal dan lejar MT5 memadankan <strong>205 penutupan paksa</strong> dalam 65 arkib.</p>
+            <div class="links"><a href="XAUUSD-Backtest-Explorer.html#five-year">Ujian EA individu dalam Explorer</a><a href="five-year/completion-audit.json">Audit katalog</a></div>
+          </div>
+        </details>
+      </section>
       <details>
         <summary>Syarat entry dan exit dalam EA</summary>
         <div class="techniques small">
           <dl><dt>EA-207 / D1, H4, H1</dt><dd>Cari fractal swing yang belum ditembusi pada candle tutup. BUY apabila harga menembusi paras swing high selepas offset. SELL menggunakan swing low. SL, TP dan trailing mengikut lane. L3 H4 menggunakan jarak harga US$8 untuk SL dan US$49 untuk TP.</dd></dl>
-          <dl><dt>EA-036 / M15</dt><dd>BUY bila EMA 67 (high) di atas SMA 234 (close), beza sekurang-kurangnya 2.7282× ATR, slope meluluskan ambang, MACD melepasi garis signal dan ADX ≥22. SELL menggunakan keadaan menurun dengan ambang slope tersendiri. ATR 20 mesti di bawah 79.076. SL awal 4.4269× ATR. Trailing dikemas kini selepas candle tutup. Persilangan MA juga boleh menutup posisi.</dd></dl>
+          <dl><dt>EA-036 / M15</dt><dd>BUY bila EMA 67 (high) di atas SMA 234 (close) dan MACD di atas garis signal. SELL bila kedua-duanya di bawah. Beza EMA–SMA perlu ≥2.7282× ATR dan ADX ≥22. Slope EMA untuk BUY ≥0.4753 dan SELL ≤−2.4457. ATR 20 mesti di bawah 79.076. SL awal 4.4269× ATR. Trailing dikemas kini selepas candle tutup. Persilangan MA juga boleh menutup posisi.</dd></dl>
           <dl><dt>EA-203 / H1</dt><dd>BUY bila candle tutup di atas EMA 200 dan KAMA, ER ≥0.45, serta harga atau slope baru berubah ke arah naik. SELL guna syarat arah bawah. SL 2× ATR 14. TP 4.5× jarak SL. Lot defensif 0.03 apabila P&amp;L bulanan EA jatuh ke −US$1.20. Entry baharu dikunci apabila kerugian bulan mencecah −US$2.50 atau untung mencapai +US$2.50.</dd></dl>
         </div>
       </details>
@@ -331,8 +472,8 @@ details > div { margin-top: 8px; }
     <a href="combined-207-036-203/runs/shared-usd20-2010/monthly.csv" download>Bulanan lama</a>
     <a href="combined-207-036-203/runs/shared-usd20-targeted-growth-2010/monthly.csv" download>Bulanan baharu</a>
     <a href="combined-207-036-203/runs/shared-usd20-doubling-growth-2010/monthly.csv" download>Bulanan gandaan</a>
-    <a href="combined-207-036-203/runs/shared-usd20-targeted-growth-2010/summary.json">Ringkasan MT5 baharu</a>
-    <a href="combined-207-036-203/runs/shared-usd20-doubling-growth-2010/summary.json">Ringkasan MT5 gandaan</a>
+    <a href="https://github.com/AymanAziz/EA-robot/releases/download/trade-research-20261206/xauusd-combined-evidence.zip" download>Bukti MT5 baharu</a>
+    <a href="combined-207-036-203/runs/shared-usd20-doubling-growth-2010/doubling-audit.json">Audit gandaan</a>
   </footer>
 </main>
 <script defer src="combined-207-036-203/comparison-data.js"></script>

@@ -1,0 +1,622 @@
+{
+  "status": "verified",
+  "cases": [
+    {
+      "original": {
+        "label": "retest-2019-2020-lama",
+        "period": "2019-2020",
+        "variant": "baseline",
+        "from_utc": "2019-01-01",
+        "to_utc_exclusive": "2021-01-01",
+        "native_status": "stopout",
+        "expected_ticks": 38744778,
+        "actual_ticks": 10171975,
+        "net_after_cost_usd": "-21.6258",
+        "final_balance_after_cost_usd": "-1.6258",
+        "equity_drawdown_relative": "100.94% (2 808.51)",
+        "equity_drawdown_maximal": "2 808.51 (100.94%)",
+        "margin_level": "63.01%",
+        "observed_months": 9,
+        "positive_months": 3,
+        "trades": 139,
+        "stopouts": 3,
+        "delay_ms": 500,
+        "last_stopout_utc": "2019.09.04 17:11:00",
+        "last_deal_utc": "2019.09.04 17:11:00",
+        "d1_warmup_bars": 311,
+        "archive_sha256": "95299453a1b65e742bea863df7209888e16ca0c6138e1a595b83f21f23dca203",
+        "binary_sha256": "6f532e5d212855c6b8169ad0596da699b723aac12105bd453ec3261fd2d34a56",
+        "archive_path": "combined-207-036-203/runs/retest-2019-2020-lama/native-evidence.zip"
+      },
+      "repeat": {
+        "label": "retest-2019-2020-lama-ulang",
+        "period": "2019-2020",
+        "variant": "baseline",
+        "from_utc": "2019-01-01",
+        "to_utc_exclusive": "2021-01-01",
+        "native_status": "stopout",
+        "expected_ticks": 38744778,
+        "actual_ticks": 10171975,
+        "net_after_cost_usd": "-21.6258",
+        "final_balance_after_cost_usd": "-1.6258",
+        "equity_drawdown_relative": "100.94% (2 808.51)",
+        "equity_drawdown_maximal": "2 808.51 (100.94%)",
+        "margin_level": "63.01%",
+        "observed_months": 9,
+        "positive_months": 3,
+        "trades": 139,
+        "stopouts": 3,
+        "delay_ms": 500,
+        "last_stopout_utc": "2019.09.04 17:11:00",
+        "last_deal_utc": "2019.09.04 17:11:00",
+        "d1_warmup_bars": 311,
+        "archive_sha256": "72797f195fc2ea53879896eba54c0cc6a1aa355ab7551a52b1c3d6e15217a78a",
+        "binary_sha256": "6f532e5d212855c6b8169ad0596da699b723aac12105bd453ec3261fd2d34a56",
+        "archive_path": "combined-207-036-203/runs/retest-2019-2020-lama-ulang/native-evidence.zip"
+      },
+      "csv_matches": {
+        "mt5_deals.csv": {
+          "match": "identical_bytes",
+          "original_sha256": "e150f5c0a9fa72f0811b6e5c845a6ad0799c7cb515c1295cbfd5a0eaa289f177",
+          "repeat_sha256": "e150f5c0a9fa72f0811b6e5c845a6ad0799c7cb515c1295cbfd5a0eaa289f177"
+        },
+        "mt5_orders.csv": {
+          "match": "identical_bytes",
+          "original_sha256": "f0d0aa70aab58aa35d4e685d553c8820c2c06c4398c11c3e6aa9cd3e9296ee7e",
+          "repeat_sha256": "f0d0aa70aab58aa35d4e685d553c8820c2c06c4398c11c3e6aa9cd3e9296ee7e"
+        },
+        "monthly.csv": {
+          "match": "identical_bytes",
+          "original_sha256": "0031129517c8482aacee2ac8fd8ac6a656008f6f2449c5965b72c1143cf985f3",
+          "repeat_sha256": "0031129517c8482aacee2ac8fd8ac6a656008f6f2449c5965b72c1143cf985f3"
+        }
+      },
+      "native_evidence": {
+        "balance_before_surcharge_usd": "-0.2428",
+        "forced_closes": [
+          {
+            "position_ticket": 276,
+            "strategy_comment": "Lizard_L3_H4",
+            "entry_side": "buy",
+            "entry_price": "1550.394",
+            "entry_utc": "2019.09.04 17:10:24",
+            "close_deal": 277,
+            "close_order": 277,
+            "close_side": "sell",
+            "close_price": "1549.816",
+            "close_utc": "2019.09.04 17:11:00",
+            "volume": "0.1",
+            "comment": "so -479.84%",
+            "agent_line": "2019.09.04 17:11:00 position stop out triggered at -479.84% [#276 buy 0.1 NyaoGoldUTC 1550.394 sl: 1541.954 tp: 1598.954]"
+          },
+          {
+            "position_ticket": 273,
+            "strategy_comment": "Lizard_L4_H1",
+            "entry_side": "sell",
+            "entry_price": "1520.707",
+            "entry_utc": "2019.08.30 17:29:03",
+            "close_deal": 278,
+            "close_order": 278,
+            "close_side": "buy",
+            "close_price": "1550.176",
+            "close_utc": "2019.09.04 17:11:00",
+            "volume": "0.1",
+            "comment": "so -479.84%",
+            "agent_line": "2019.09.04 17:11:00 position stop out triggered at -479.84% [#273 sell 0.1 NyaoGoldUTC 1520.707 sl: 1573.764 tp: 1511.494]"
+          },
+          {
+            "position_ticket": 262,
+            "strategy_comment": "Lizard_L5_H1",
+            "entry_side": "sell",
+            "entry_price": "1487.116",
+            "entry_utc": "2019.08.13 13:58:00",
+            "close_deal": 279,
+            "close_order": 279,
+            "close_side": "buy",
+            "close_price": "1550.176",
+            "close_utc": "2019.09.04 17:11:00",
+            "volume": "0.1",
+            "comment": "so -479.84%",
+            "agent_line": "2019.09.04 17:11:00 position stop out triggered at -479.84% [#262 sell 0.1 NyaoGoldUTC 1487.116 sl: 1588.181 tp: 1478.941]"
+          }
+        ],
+        "agent_lines": [
+          "final balance -24.28 USD",
+          "stop out occurred on 33% of testing interval",
+          "NyaoGoldUTC,H1: 10171975 ticks, 3998 bars generated."
+        ]
+      }
+    },
+    {
+      "original": {
+        "label": "retest-2019-2020-baharu",
+        "period": "2019-2020",
+        "variant": "targeted-growth",
+        "from_utc": "2019-01-01",
+        "to_utc_exclusive": "2021-01-01",
+        "native_status": "completed",
+        "expected_ticks": 38744778,
+        "actual_ticks": 38744778,
+        "net_after_cost_usd": "10.5785",
+        "final_balance_after_cost_usd": "30.5785",
+        "equity_drawdown_relative": "62.38% (2 120.58)",
+        "equity_drawdown_maximal": "3 290.86 (58.23%)",
+        "margin_level": "8227.08%",
+        "observed_months": 24,
+        "positive_months": 12,
+        "trades": 423,
+        "stopouts": 0,
+        "delay_ms": 500,
+        "last_stopout_utc": null,
+        "last_deal_utc": "2020.12.31 17:58:58",
+        "d1_warmup_bars": 311,
+        "archive_sha256": "7f9cf59d78a3684e1f329807956f25e8a3706cc5175c84db14b4037eef12371f",
+        "binary_sha256": "3654c46458ef85265e9b9178695a964694a1a8647cc6aa1e481fdf58357356bf",
+        "archive_path": "combined-207-036-203/runs/retest-2019-2020-baharu/native-evidence.zip"
+      },
+      "repeat": {
+        "label": "retest-2019-2020-baharu-ulang",
+        "period": "2019-2020",
+        "variant": "targeted-growth",
+        "from_utc": "2019-01-01",
+        "to_utc_exclusive": "2021-01-01",
+        "native_status": "completed",
+        "expected_ticks": 38744778,
+        "actual_ticks": 38744778,
+        "net_after_cost_usd": "10.5785",
+        "final_balance_after_cost_usd": "30.5785",
+        "equity_drawdown_relative": "62.38% (2 120.58)",
+        "equity_drawdown_maximal": "3 290.86 (58.23%)",
+        "margin_level": "8227.08%",
+        "observed_months": 24,
+        "positive_months": 12,
+        "trades": 423,
+        "stopouts": 0,
+        "delay_ms": 500,
+        "last_stopout_utc": null,
+        "last_deal_utc": "2020.12.31 17:58:58",
+        "d1_warmup_bars": 311,
+        "archive_sha256": "fb619a55a7bee3c22b9c421f306dea10b06e543435b2c6c0ae896b2521a4fc32",
+        "binary_sha256": "3654c46458ef85265e9b9178695a964694a1a8647cc6aa1e481fdf58357356bf",
+        "archive_path": "combined-207-036-203/runs/retest-2019-2020-baharu-ulang/native-evidence.zip"
+      },
+      "csv_matches": {
+        "mt5_deals.csv": {
+          "match": "identical_bytes",
+          "original_sha256": "5c960a7c71433984833eb807487be92e1003f10eb6c97d31d6dae982b9b3bec4",
+          "repeat_sha256": "5c960a7c71433984833eb807487be92e1003f10eb6c97d31d6dae982b9b3bec4"
+        },
+        "mt5_orders.csv": {
+          "match": "identical_bytes",
+          "original_sha256": "4d5c7519a1c5ca1aaad3f076f5210232482a21ab726fc5f8fcd30ee352e92d21",
+          "repeat_sha256": "4d5c7519a1c5ca1aaad3f076f5210232482a21ab726fc5f8fcd30ee352e92d21"
+        },
+        "monthly.csv": {
+          "match": "identical_bytes",
+          "original_sha256": "3186c4258a6b10f5df269f553d5b6b3a684b8858df4d8fabcf844846c2dbf8f4",
+          "repeat_sha256": "3186c4258a6b10f5df269f553d5b6b3a684b8858df4d8fabcf844846c2dbf8f4"
+        }
+      },
+      "native_evidence": {
+        "balance_before_surcharge_usd": "34.7455",
+        "forced_closes": [],
+        "agent_lines": [
+          "final balance 3474.55 USD",
+          "NyaoGoldUTC,H1: 38744778 ticks, 11807 bars generated."
+        ]
+      }
+    },
+    {
+      "original": {
+        "label": "retest-2019-2020-gandaan",
+        "period": "2019-2020",
+        "variant": "doubling-growth",
+        "from_utc": "2019-01-01",
+        "to_utc_exclusive": "2021-01-01",
+        "native_status": "completed",
+        "expected_ticks": 38744778,
+        "actual_ticks": 38744778,
+        "net_after_cost_usd": "10.7973",
+        "final_balance_after_cost_usd": "30.7973",
+        "equity_drawdown_relative": "62.38% (2 120.58)",
+        "equity_drawdown_maximal": "3 539.66 (57.84%)",
+        "margin_level": "8227.08%",
+        "observed_months": 24,
+        "positive_months": 12,
+        "trades": 423,
+        "stopouts": 0,
+        "delay_ms": 500,
+        "last_stopout_utc": null,
+        "last_deal_utc": "2020.12.31 17:58:58",
+        "d1_warmup_bars": 311,
+        "archive_sha256": "b5ccf692eb863aa43eb80cfc4cd6a34d48828ec2b2ff59bd23661282becc164c",
+        "binary_sha256": "f4967367823777eee7681a8efb4c5a0f16588398fea2444b556215cbb161016c",
+        "archive_path": "combined-207-036-203/runs/retest-2019-2020-gandaan/native-evidence.zip"
+      },
+      "repeat": {
+        "label": "retest-2019-2020-gandaan-ulang",
+        "period": "2019-2020",
+        "variant": "doubling-growth",
+        "from_utc": "2019-01-01",
+        "to_utc_exclusive": "2021-01-01",
+        "native_status": "completed",
+        "expected_ticks": 38744778,
+        "actual_ticks": 38744778,
+        "net_after_cost_usd": "10.7973",
+        "final_balance_after_cost_usd": "30.7973",
+        "equity_drawdown_relative": "62.38% (2 120.58)",
+        "equity_drawdown_maximal": "3 539.66 (57.84%)",
+        "margin_level": "8227.08%",
+        "observed_months": 24,
+        "positive_months": 12,
+        "trades": 423,
+        "stopouts": 0,
+        "delay_ms": 500,
+        "last_stopout_utc": null,
+        "last_deal_utc": "2020.12.31 17:58:58",
+        "d1_warmup_bars": 311,
+        "archive_sha256": "6ab72da73f0de50258c127f55f9103f508fdde05ad1c778a79ab3590ea973df2",
+        "binary_sha256": "f4967367823777eee7681a8efb4c5a0f16588398fea2444b556215cbb161016c",
+        "archive_path": "combined-207-036-203/runs/retest-2019-2020-gandaan-ulang/native-evidence.zip"
+      },
+      "csv_matches": {
+        "mt5_deals.csv": {
+          "match": "identical_bytes",
+          "original_sha256": "f4d879af4f67ed6bc5e2b09da6bbf2d4dfffdfc09b0bce33921193e8451ec39e",
+          "repeat_sha256": "f4d879af4f67ed6bc5e2b09da6bbf2d4dfffdfc09b0bce33921193e8451ec39e"
+        },
+        "mt5_orders.csv": {
+          "match": "identical_bytes",
+          "original_sha256": "a5ae315d22394b702da0a5ce4513c804060b8ae9f1f25ab73aebd672238d8594",
+          "repeat_sha256": "a5ae315d22394b702da0a5ce4513c804060b8ae9f1f25ab73aebd672238d8594"
+        },
+        "monthly.csv": {
+          "match": "identical_bytes",
+          "original_sha256": "bd63f765f1280da84ac7d73c4f4969e1d868cd3fb3911d083c4e8dca70d6717d",
+          "repeat_sha256": "bd63f765f1280da84ac7d73c4f4969e1d868cd3fb3911d083c4e8dca70d6717d"
+        }
+      },
+      "native_evidence": {
+        "balance_before_surcharge_usd": "35.1143",
+        "forced_closes": [],
+        "agent_lines": [
+          "final balance 3511.43 USD",
+          "NyaoGoldUTC,H1: 38744778 ticks, 11807 bars generated."
+        ]
+      }
+    },
+    {
+      "original": {
+        "label": "retest-2026-apr-oct-lama",
+        "period": "2026-apr-oct",
+        "variant": "baseline",
+        "from_utc": "2026-04-01",
+        "to_utc_exclusive": "2026-11-01",
+        "native_status": "stopout",
+        "expected_ticks": 46678775,
+        "actual_ticks": 7417000,
+        "net_after_cost_usd": "-21.0873",
+        "final_balance_after_cost_usd": "-1.0873",
+        "equity_drawdown_relative": "101.30% (3 644.05)",
+        "equity_drawdown_maximal": "3 644.05 (101.30%)",
+        "margin_level": "73.57%",
+        "observed_months": 2,
+        "positive_months": 0,
+        "trades": 62,
+        "stopouts": 2,
+        "delay_ms": 500,
+        "last_stopout_utc": "2026.05.04 16:20:00",
+        "last_deal_utc": "2026.05.04 16:20:00",
+        "d1_warmup_bars": 388,
+        "archive_sha256": "2283accfe3918b22d9466adc1708e2ead3b3d48bac67d24d47d8751f09b396c3",
+        "binary_sha256": "6f532e5d212855c6b8169ad0596da699b723aac12105bd453ec3261fd2d34a56",
+        "archive_path": "combined-207-036-203/runs/retest-2026-apr-oct-lama/native-evidence.zip"
+      },
+      "repeat": {
+        "label": "retest-2026-apr-oct-lama-ulang",
+        "period": "2026-apr-oct",
+        "variant": "baseline",
+        "from_utc": "2026-04-01",
+        "to_utc_exclusive": "2026-11-01",
+        "native_status": "stopout",
+        "expected_ticks": 46678775,
+        "actual_ticks": 7417000,
+        "net_after_cost_usd": "-21.0873",
+        "final_balance_after_cost_usd": "-1.0873",
+        "equity_drawdown_relative": "101.30% (3 644.05)",
+        "equity_drawdown_maximal": "3 644.05 (101.30%)",
+        "margin_level": "73.57%",
+        "observed_months": 2,
+        "positive_months": 0,
+        "trades": 62,
+        "stopouts": 2,
+        "delay_ms": 500,
+        "last_stopout_utc": "2026.05.04 16:20:00",
+        "last_deal_utc": "2026.05.04 16:20:00",
+        "d1_warmup_bars": 388,
+        "archive_sha256": "fb1040fd7901c3edb541739c3e911f780a9181bd112df740f9dcb1c2c06d5edb",
+        "binary_sha256": "6f532e5d212855c6b8169ad0596da699b723aac12105bd453ec3261fd2d34a56",
+        "archive_path": "combined-207-036-203/runs/retest-2026-apr-oct-lama-ulang/native-evidence.zip"
+      },
+      "csv_matches": {
+        "mt5_deals.csv": {
+          "match": "identical_bytes",
+          "original_sha256": "88d7898966e169c3eebe10788aa8b764724e2105606085dd9b798040710bccb3",
+          "repeat_sha256": "88d7898966e169c3eebe10788aa8b764724e2105606085dd9b798040710bccb3"
+        },
+        "mt5_orders.csv": {
+          "match": "identical_bytes",
+          "original_sha256": "27443659f3ad0aefc3bc3ddf8dfdfea9a8d32c6fb2e8b408aa792202e4d3c2b3",
+          "repeat_sha256": "27443659f3ad0aefc3bc3ddf8dfdfea9a8d32c6fb2e8b408aa792202e4d3c2b3"
+        },
+        "monthly.csv": {
+          "match": "identical_bytes",
+          "original_sha256": "2ab772631901b2b937a2815aef38ce1d83701b6051cf35890fe6b8acdcf85de9",
+          "repeat_sha256": "2ab772631901b2b937a2815aef38ce1d83701b6051cf35890fe6b8acdcf85de9"
+        }
+      },
+      "native_evidence": {
+        "balance_before_surcharge_usd": "-0.4673",
+        "forced_closes": [
+          {
+            "position_ticket": 119,
+            "strategy_comment": "Lizard_L4_H1",
+            "entry_side": "sell",
+            "entry_price": "4509.538",
+            "entry_utc": "2026.05.04 16:11:27",
+            "close_deal": 124,
+            "close_order": 124,
+            "close_side": "buy",
+            "close_price": "4523.043",
+            "close_utc": "2026.05.04 16:20:00",
+            "volume": "0.1",
+            "comment": "so -155.40%",
+            "agent_line": "2026.05.04 16:20:00 position stop out triggered at -155.40% [#119 sell 0.1 NyaoGoldUTC 4509.538 sl: 4563.761 tp: 4501.491]"
+          },
+          {
+            "position_ticket": 117,
+            "strategy_comment": "Lizard_L5_H1",
+            "entry_side": "sell",
+            "entry_price": "4510.402",
+            "entry_utc": "2026.05.04 16:11:26",
+            "close_deal": 125,
+            "close_order": 125,
+            "close_side": "buy",
+            "close_price": "4523.043",
+            "close_utc": "2026.05.04 16:20:00",
+            "volume": "0.1",
+            "comment": "so -155.40%",
+            "agent_line": "2026.05.04 16:20:00 position stop out triggered at -155.40% [#117 sell 0.1 NyaoGoldUTC 4510.402 sl: 4610.845 tp: 4501.605]"
+          }
+        ],
+        "agent_lines": [
+          "final balance -46.73 USD",
+          "stop out occurred on 15% of testing interval",
+          "NyaoGoldUTC,H1: 7417000 ticks, 523 bars generated."
+        ]
+      }
+    },
+    {
+      "original": {
+        "label": "retest-2026-apr-oct-baharu",
+        "period": "2026-apr-oct",
+        "variant": "targeted-growth",
+        "from_utc": "2026-04-01",
+        "to_utc_exclusive": "2026-11-01",
+        "native_status": "stopout",
+        "expected_ticks": 46678775,
+        "actual_ticks": 7460327,
+        "net_after_cost_usd": "-20.5636",
+        "final_balance_after_cost_usd": "-0.5636",
+        "equity_drawdown_relative": "99.98% (3 596.68)",
+        "equity_drawdown_maximal": "3 596.68 (99.98%)",
+        "margin_level": "2.13%",
+        "observed_months": 2,
+        "positive_months": 0,
+        "trades": 57,
+        "stopouts": 2,
+        "delay_ms": 500,
+        "last_stopout_utc": "2026.05.04 19:07:00",
+        "last_deal_utc": "2026.05.04 19:07:00",
+        "d1_warmup_bars": 388,
+        "archive_sha256": "563d18ec73f5c046599e5fc9b83dc98f833cd92d1b2c92a31ab653553f17d6c3",
+        "binary_sha256": "3654c46458ef85265e9b9178695a964694a1a8647cc6aa1e481fdf58357356bf",
+        "archive_path": "combined-207-036-203/runs/retest-2026-apr-oct-baharu/native-evidence.zip"
+      },
+      "repeat": {
+        "label": "retest-2026-apr-oct-baharu-ulang",
+        "period": "2026-apr-oct",
+        "variant": "targeted-growth",
+        "from_utc": "2026-04-01",
+        "to_utc_exclusive": "2026-11-01",
+        "native_status": "stopout",
+        "expected_ticks": 46678775,
+        "actual_ticks": 7460327,
+        "net_after_cost_usd": "-20.5636",
+        "final_balance_after_cost_usd": "-0.5636",
+        "equity_drawdown_relative": "99.98% (3 596.68)",
+        "equity_drawdown_maximal": "3 596.68 (99.98%)",
+        "margin_level": "2.13%",
+        "observed_months": 2,
+        "positive_months": 0,
+        "trades": 57,
+        "stopouts": 2,
+        "delay_ms": 500,
+        "last_stopout_utc": "2026.05.04 19:07:00",
+        "last_deal_utc": "2026.05.04 19:07:00",
+        "d1_warmup_bars": 388,
+        "archive_sha256": "f5fbda370c2b68c07a9b6100d3f8bcee30f1a332bafa5272b0bf65050a235c35",
+        "binary_sha256": "3654c46458ef85265e9b9178695a964694a1a8647cc6aa1e481fdf58357356bf",
+        "archive_path": "combined-207-036-203/runs/retest-2026-apr-oct-baharu-ulang/native-evidence.zip"
+      },
+      "csv_matches": {
+        "mt5_deals.csv": {
+          "match": "identical_bytes",
+          "original_sha256": "a0f18be7db6ce83abfdbe52a967d5f181402edcef7e37b6c595b74d581965e39",
+          "repeat_sha256": "a0f18be7db6ce83abfdbe52a967d5f181402edcef7e37b6c595b74d581965e39"
+        },
+        "mt5_orders.csv": {
+          "match": "identical_bytes",
+          "original_sha256": "1fc50264d2a30c088c42b1b34f7ad68982cd74449cd15b85627358324694e282",
+          "repeat_sha256": "1fc50264d2a30c088c42b1b34f7ad68982cd74449cd15b85627358324694e282"
+        },
+        "monthly.csv": {
+          "match": "identical_bytes",
+          "original_sha256": "cc5d6b55168446304972353f7036c5b937296e9fa3121b821ac488b28c571116",
+          "repeat_sha256": "cc5d6b55168446304972353f7036c5b937296e9fa3121b821ac488b28c571116"
+        }
+      },
+      "native_evidence": {
+        "balance_before_surcharge_usd": "0.0064",
+        "forced_closes": [
+          {
+            "position_ticket": 111,
+            "strategy_comment": "Lizard_L1_D1",
+            "entry_side": "sell",
+            "entry_price": "4511.158",
+            "entry_utc": "2026.05.04 18:27:45",
+            "close_deal": 114,
+            "close_order": 114,
+            "close_side": "buy",
+            "close_price": "4516.745",
+            "close_utc": "2026.05.04 19:07:00",
+            "volume": "0.1",
+            "comment": "so 2.13%",
+            "agent_line": "2026.05.04 19:07:00 position stop out triggered at 2.13% [#111 sell 0.1 NyaoGoldUTC 4511.158 sl: 4521.743 tp: 4470.743]"
+          },
+          {
+            "position_ticket": 101,
+            "strategy_comment": "Lizard_L5_H1",
+            "entry_side": "sell",
+            "entry_price": "4510.402",
+            "entry_utc": "2026.05.04 16:11:26",
+            "close_deal": 115,
+            "close_order": 115,
+            "close_side": "buy",
+            "close_price": "4516.745",
+            "close_utc": "2026.05.04 19:07:00",
+            "volume": "0.1",
+            "comment": "so 2.13%",
+            "agent_line": "2026.05.04 19:07:00 position stop out triggered at 2.13% [#101 sell 0.1 NyaoGoldUTC 4510.402 sl: 4610.845 tp: 4501.605]"
+          }
+        ],
+        "agent_lines": [
+          "final balance 0.64 USD",
+          "stop out occurred on 15% of testing interval",
+          "NyaoGoldUTC,H1: 7460327 ticks, 526 bars generated."
+        ]
+      }
+    },
+    {
+      "original": {
+        "label": "retest-2026-apr-oct-gandaan",
+        "period": "2026-apr-oct",
+        "variant": "doubling-growth",
+        "from_utc": "2026-04-01",
+        "to_utc_exclusive": "2026-11-01",
+        "native_status": "stopout",
+        "expected_ticks": 46678775,
+        "actual_ticks": 7460327,
+        "net_after_cost_usd": "-20.5636",
+        "final_balance_after_cost_usd": "-0.5636",
+        "equity_drawdown_relative": "99.98% (3 596.68)",
+        "equity_drawdown_maximal": "3 596.68 (99.98%)",
+        "margin_level": "2.13%",
+        "observed_months": 2,
+        "positive_months": 0,
+        "trades": 57,
+        "stopouts": 2,
+        "delay_ms": 500,
+        "last_stopout_utc": "2026.05.04 19:07:00",
+        "last_deal_utc": "2026.05.04 19:07:00",
+        "d1_warmup_bars": 388,
+        "archive_sha256": "a705d76edf0fe797361051aeddf2cdeef6d7fefa42c947d9235efbdfc434f5cd",
+        "binary_sha256": "f4967367823777eee7681a8efb4c5a0f16588398fea2444b556215cbb161016c",
+        "archive_path": "combined-207-036-203/runs/retest-2026-apr-oct-gandaan/native-evidence.zip"
+      },
+      "repeat": {
+        "label": "retest-2026-apr-oct-gandaan-ulang",
+        "period": "2026-apr-oct",
+        "variant": "doubling-growth",
+        "from_utc": "2026-04-01",
+        "to_utc_exclusive": "2026-11-01",
+        "native_status": "stopout",
+        "expected_ticks": 46678775,
+        "actual_ticks": 7460327,
+        "net_after_cost_usd": "-20.5636",
+        "final_balance_after_cost_usd": "-0.5636",
+        "equity_drawdown_relative": "99.98% (3 596.68)",
+        "equity_drawdown_maximal": "3 596.68 (99.98%)",
+        "margin_level": "2.13%",
+        "observed_months": 2,
+        "positive_months": 0,
+        "trades": 57,
+        "stopouts": 2,
+        "delay_ms": 500,
+        "last_stopout_utc": "2026.05.04 19:07:00",
+        "last_deal_utc": "2026.05.04 19:07:00",
+        "d1_warmup_bars": 388,
+        "archive_sha256": "5bf824ad764644dda094351ffdebf55c3c70710f44e3b2e998ecb3b689a513d5",
+        "binary_sha256": "f4967367823777eee7681a8efb4c5a0f16588398fea2444b556215cbb161016c",
+        "archive_path": "combined-207-036-203/runs/retest-2026-apr-oct-gandaan-ulang/native-evidence.zip"
+      },
+      "csv_matches": {
+        "mt5_deals.csv": {
+          "match": "identical_bytes",
+          "original_sha256": "a0f18be7db6ce83abfdbe52a967d5f181402edcef7e37b6c595b74d581965e39",
+          "repeat_sha256": "a0f18be7db6ce83abfdbe52a967d5f181402edcef7e37b6c595b74d581965e39"
+        },
+        "mt5_orders.csv": {
+          "match": "identical_bytes",
+          "original_sha256": "1fc50264d2a30c088c42b1b34f7ad68982cd74449cd15b85627358324694e282",
+          "repeat_sha256": "1fc50264d2a30c088c42b1b34f7ad68982cd74449cd15b85627358324694e282"
+        },
+        "monthly.csv": {
+          "match": "identical_bytes",
+          "original_sha256": "cc5d6b55168446304972353f7036c5b937296e9fa3121b821ac488b28c571116",
+          "repeat_sha256": "cc5d6b55168446304972353f7036c5b937296e9fa3121b821ac488b28c571116"
+        }
+      },
+      "native_evidence": {
+        "balance_before_surcharge_usd": "0.0064",
+        "forced_closes": [
+          {
+            "position_ticket": 111,
+            "strategy_comment": "Lizard_L1_D1",
+            "entry_side": "sell",
+            "entry_price": "4511.158",
+            "entry_utc": "2026.05.04 18:27:45",
+            "close_deal": 114,
+            "close_order": 114,
+            "close_side": "buy",
+            "close_price": "4516.745",
+            "close_utc": "2026.05.04 19:07:00",
+            "volume": "0.1",
+            "comment": "so 2.13%",
+            "agent_line": "2026.05.04 19:07:00 position stop out triggered at 2.13% [#111 sell 0.1 NyaoGoldUTC 4511.158 sl: 4521.743 tp: 4470.743]"
+          },
+          {
+            "position_ticket": 101,
+            "strategy_comment": "Lizard_L5_H1",
+            "entry_side": "sell",
+            "entry_price": "4510.402",
+            "entry_utc": "2026.05.04 16:11:26",
+            "close_deal": 115,
+            "close_order": 115,
+            "close_side": "buy",
+            "close_price": "4516.745",
+            "close_utc": "2026.05.04 19:07:00",
+            "volume": "0.1",
+            "comment": "so 2.13%",
+            "agent_line": "2026.05.04 19:07:00 position stop out triggered at 2.13% [#101 sell 0.1 NyaoGoldUTC 4510.402 sl: 4610.845 tp: 4501.605]"
+          }
+        ],
+        "agent_lines": [
+          "final balance 0.64 USD",
+          "stop out occurred on 15% of testing interval",
+          "NyaoGoldUTC,H1: 7460327 ticks, 526 bars generated."
+        ]
+      }
+    }
+  ]
+}

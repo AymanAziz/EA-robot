@@ -1,0 +1,148 @@
+{
+  "status": "verified",
+  "archive_sha256": "eff52badfd81eca3b3a7a850fb9fd3c9ffd810d27c1698543ce5c45e003f4d81",
+  "ticks": 521892284,
+  "opening_orders": 4396,
+  "closing_deals": 4396,
+  "l4_h1_short_orders": 0,
+  "h4_growth_orders": 588,
+  "first_h4_buy_by_lot": {
+    "0.1": {
+      "order": 4,
+      "utc": "2010.01.04 09:34:09",
+      "pre_entry_balance_usd": "20.00"
+    },
+    "0.12": {
+      "order": 678,
+      "utc": "2011.07.05 18:44:18",
+      "pre_entry_balance_usd": "100.9683"
+    },
+    "0.15": {
+      "order": 2842,
+      "utc": "2016.03.03 14:47:04",
+      "pre_entry_balance_usd": "250.9918"
+    }
+  },
+  "net_after_cost_usd": "887.791",
+  "final_balance_after_cost_usd": "907.791",
+  "closing_cost_usd": "45.605",
+  "net_after_cost_usd_by_strategy": {
+    "036": "195.4697",
+    "203": "147.8371",
+    "207": "544.4842"
+  },
+  "positive_months": 133,
+  "observed_months": 202,
+  "equity_drawdown_relative": "26.53% (1 814.69)",
+  "stopout_closes": 0,
+  "opening_orders_by_side_and_lot": [
+    {
+      "strategy": "036",
+      "lane": "BUY_NT_BarClose",
+      "side": "buy",
+      "lots": {
+        "0.1": 234
+      }
+    },
+    {
+      "strategy": "036",
+      "lane": "SELL_NT_BarClose",
+      "side": "sell",
+      "lots": {
+        "0.1": 7
+      }
+    },
+    {
+      "strategy": "203",
+      "lane": "S36-KAMA-LONG",
+      "side": "buy",
+      "lots": {
+        "0.1": 157,
+        "0.03": 45
+      }
+    },
+    {
+      "strategy": "203",
+      "lane": "S36-KAMA-SHORT",
+      "side": "sell",
+      "lots": {
+        "0.1": 150,
+        "0.03": 41
+      }
+    },
+    {
+      "strategy": "207",
+      "lane": "Lizard_L0_D1",
+      "side": "buy",
+      "lots": {
+        "0.1": 156
+      }
+    },
+    {
+      "strategy": "207",
+      "lane": "Lizard_L0_D1",
+      "side": "sell",
+      "lots": {
+        "0.1": 118
+      }
+    },
+    {
+      "strategy": "207",
+      "lane": "Lizard_L1_D1",
+      "side": "buy",
+      "lots": {
+        "0.1": 359
+      }
+    },
+    {
+      "strategy": "207",
+      "lane": "Lizard_L1_D1",
+      "side": "sell",
+      "lots": {
+        "0.1": 342
+      }
+    },
+    {
+      "strategy": "207",
+      "lane": "Lizard_L3_H4",
+      "side": "buy",
+      "lots": {
+        "0.1": 48,
+        "0.12": 151,
+        "0.15": 389
+      }
+    },
+    {
+      "strategy": "207",
+      "lane": "Lizard_L3_H4",
+      "side": "sell",
+      "lots": {
+        "0.1": 565
+      }
+    },
+    {
+      "strategy": "207",
+      "lane": "Lizard_L4_H1",
+      "side": "buy",
+      "lots": {
+        "0.1": 737
+      }
+    },
+    {
+      "strategy": "207",
+      "lane": "Lizard_L5_H1",
+      "side": "buy",
+      "lots": {
+        "0.1": 470
+      }
+    },
+    {
+      "strategy": "207",
+      "lane": "Lizard_L5_H1",
+      "side": "sell",
+      "lots": {
+        "0.1": 427
+      }
+    }
+  ]
+}

@@ -1,10 +1,12 @@
 (() => {
-  function initialize() {
-    const chart = document.getElementById("combined-entry-chart");
-    const play = document.getElementById("combined-entry-play");
-    const scrub = document.getElementById("combined-entry-scrub");
-    const status = document.getElementById("combined-entry-status");
-    const list = document.getElementById("combined-entry-events");
+  function initialize(prefix, highlightMethods) {
+    const find = role => document.getElementById(`${prefix}-${role}`);
+    const chart = find("chart");
+    const play = find("play");
+    const scrub = find("scrub");
+    const status = find("status");
+    const list = find("events");
+    const exposure = find("exposure");
     if (!chart || !play || !scrub || !status || !list) return;
 
     const colorTokens = new Map([["207", "--green"], ["036", "--chart-two"], ["203", "--chart-three"]]);
@@ -12,6 +14,7 @@
       item,
       ea: item.dataset.ea,
       action: item.dataset.event,
+      side: item.dataset.side,
       label: item.dataset.label,
       price: Number(item.dataset.price),
       time: Date.parse(item.querySelector("time")?.dateTime)
@@ -27,7 +30,7 @@
     const ctx = valid && chart.getContext("2d");
     if (!ctx) return;
 
-    const methods = document.querySelectorAll("[data-combined-method]");
+    const methods = highlightMethods ? document.querySelectorAll("[data-combined-method]") : [];
     const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
     const priceLabel = new Intl.NumberFormat("en-US", {
       minimumFractionDigits: 3, maximumFractionDigits: 3
@@ -164,6 +167,17 @@
       const step = String(active + 1);
       scrub.value = step;
       status.value = step + "/" + events.length + " · " + event.label + " · " + priceLabel.format(event.price);
+      if (exposure) {
+        const positions = new Map();
+        for (const { ea, action, side } of events.slice(0, index + 1)) {
+          if (action === "entry") positions.set(ea, side);
+          else positions.delete(ea);
+        }
+        const sides = [...positions.values()];
+        const sells = sides.filter(side => side === "sell").length;
+        const buys = sides.filter(side => side === "buy").length;
+        exposure.value = `${sells} SELL · ${buys} BUY masih terbuka dalam contoh ini`;
+      }
       scrub.setAttribute("aria-valuetext", status.value + " · " + dateLabel.format(event.time)
         + " " + timeLabel.format(event.time) + " UTC");
       events.forEach(({ item }, position) => {
@@ -219,6 +233,11 @@
     seek(0);
   }
 
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initialize, { once: true });
-  else initialize();
+  function start() {
+    initialize("combined-entry", true);
+    initialize("mixed-entry", false);
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start, { once: true });
+  else start();
 })();

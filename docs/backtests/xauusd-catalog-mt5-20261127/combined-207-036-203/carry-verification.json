@@ -1,0 +1,296 @@
+{
+  "status": "verified",
+  "cases": [
+    {
+      "original": {
+        "label": "shared-usd20-2010",
+        "period": "2010-2026",
+        "variant": "baseline",
+        "from_utc": "2010-01-01",
+        "to_utc_exclusive": "2026-11-01",
+        "native_status": "completed",
+        "expected_ticks": 521892284,
+        "actual_ticks": 521892284,
+        "net_after_cost_usd": "837.9405",
+        "final_balance_after_cost_usd": "857.9405",
+        "equity_drawdown_relative": "31.17% (2 235.17)",
+        "equity_drawdown_maximal": "6 617.32 (6.97%)",
+        "margin_level": "15483.23%",
+        "observed_months": 202,
+        "positive_months": 123,
+        "trades": 4829,
+        "stopouts": 0,
+        "delay_ms": 500,
+        "last_stopout_utc": null,
+        "last_deal_utc": "2026.10.30 12:01:07",
+        "d1_warmup_bars": 313,
+        "archive_sha256": "a41f9df641a43439e97f6f4d97cf98cebaeabe58e11085c46745d5ce3b4474fb",
+        "binary_sha256": "6f532e5d212855c6b8169ad0596da699b723aac12105bd453ec3261fd2d34a56",
+        "carry_proof": {
+          "initial_deposit_usd": "20",
+          "deposit_deal": 1,
+          "deposit_count": 1,
+          "months": 202,
+          "linked_boundaries": 201,
+          "first_month": "2010-01",
+          "last_month": "2026-10"
+        },
+        "archive_path": "combined-207-036-203/runs/shared-usd20-2010/native-evidence.zip"
+      },
+      "repeat": {
+        "label": "shared-usd20-2010-ulang",
+        "period": "2010-2026",
+        "variant": "baseline",
+        "from_utc": "2010-01-01",
+        "to_utc_exclusive": "2026-11-01",
+        "native_status": "completed",
+        "expected_ticks": 521892284,
+        "actual_ticks": 521892284,
+        "net_after_cost_usd": "837.9405",
+        "final_balance_after_cost_usd": "857.9405",
+        "equity_drawdown_relative": "31.17% (2 235.17)",
+        "equity_drawdown_maximal": "6 617.32 (6.97%)",
+        "margin_level": "15483.23%",
+        "observed_months": 202,
+        "positive_months": 123,
+        "trades": 4829,
+        "stopouts": 0,
+        "delay_ms": 500,
+        "last_stopout_utc": null,
+        "last_deal_utc": "2026.10.30 12:01:07",
+        "d1_warmup_bars": 313,
+        "archive_sha256": "d401c41a4c8af48011067a8e5f92bd94784a748ffc97fe5a629269109a19c3b4",
+        "binary_sha256": "6f532e5d212855c6b8169ad0596da699b723aac12105bd453ec3261fd2d34a56",
+        "carry_proof": {
+          "initial_deposit_usd": "20",
+          "deposit_deal": 1,
+          "deposit_count": 1,
+          "months": 202,
+          "linked_boundaries": 201,
+          "first_month": "2010-01",
+          "last_month": "2026-10"
+        },
+        "archive_path": "combined-207-036-203/runs/shared-usd20-2010-ulang/native-evidence.zip"
+      },
+      "csv_matches": {
+        "mt5_deals.csv": {
+          "match": "identical_bytes",
+          "original_sha256": "b7e074533d22e04e44617ac27fb5b198e15da88db92ab80acdc6e2ff11511f56",
+          "repeat_sha256": "b7e074533d22e04e44617ac27fb5b198e15da88db92ab80acdc6e2ff11511f56"
+        },
+        "mt5_orders.csv": {
+          "match": "identical_bytes",
+          "original_sha256": "93eb73522a965755cbfaf0b7f549b281f8b284ec4eed62c481ffca1474390492",
+          "repeat_sha256": "93eb73522a965755cbfaf0b7f549b281f8b284ec4eed62c481ffca1474390492"
+        },
+        "monthly.csv": {
+          "match": "identical_bytes",
+          "original_sha256": "6d5c9f1e0da6c20b2afb47e327f3c229cc46110eab5fd122892b6ff90a08af68",
+          "repeat_sha256": "6d5c9f1e0da6c20b2afb47e327f3c229cc46110eab5fd122892b6ff90a08af68"
+        }
+      },
+      "native_evidence": {
+        "balance_before_surcharge_usd": "905.6285",
+        "forced_closes": [],
+        "agent_lines": [
+          "final balance 90562.85 USD",
+          "NyaoGoldUTC,H1: 521892284 ticks, 100570 bars generated."
+        ]
+      }
+    },
+    {
+      "original": {
+        "label": "shared-usd20-targeted-growth-2010",
+        "period": "2010-2026",
+        "variant": "targeted-growth",
+        "from_utc": "2010-01-01",
+        "to_utc_exclusive": "2026-11-01",
+        "native_status": "completed",
+        "expected_ticks": 521892284,
+        "actual_ticks": 521892284,
+        "net_after_cost_usd": "887.7910",
+        "final_balance_after_cost_usd": "907.7910",
+        "equity_drawdown_relative": "26.53% (1 814.69)",
+        "equity_drawdown_maximal": "6 167.17 (6.16%)",
+        "margin_level": "15483.23%",
+        "observed_months": 202,
+        "positive_months": 133,
+        "trades": 4396,
+        "stopouts": 0,
+        "delay_ms": 500,
+        "last_stopout_utc": null,
+        "last_deal_utc": "2026.10.30 12:01:07",
+        "d1_warmup_bars": 313,
+        "archive_sha256": "eff52badfd81eca3b3a7a850fb9fd3c9ffd810d27c1698543ce5c45e003f4d81",
+        "binary_sha256": "3654c46458ef85265e9b9178695a964694a1a8647cc6aa1e481fdf58357356bf",
+        "carry_proof": {
+          "initial_deposit_usd": "20",
+          "deposit_deal": 1,
+          "deposit_count": 1,
+          "months": 202,
+          "linked_boundaries": 201,
+          "first_month": "2010-01",
+          "last_month": "2026-10"
+        },
+        "archive_path": "combined-207-036-203/runs/shared-usd20-targeted-growth-2010/native-evidence.zip"
+      },
+      "repeat": {
+        "label": "shared-usd20-targeted-growth-2010-ulang",
+        "period": "2010-2026",
+        "variant": "targeted-growth",
+        "from_utc": "2010-01-01",
+        "to_utc_exclusive": "2026-11-01",
+        "native_status": "completed",
+        "expected_ticks": 521892284,
+        "actual_ticks": 521892284,
+        "net_after_cost_usd": "887.7910",
+        "final_balance_after_cost_usd": "907.7910",
+        "equity_drawdown_relative": "26.53% (1 814.69)",
+        "equity_drawdown_maximal": "6 167.17 (6.16%)",
+        "margin_level": "15483.23%",
+        "observed_months": 202,
+        "positive_months": 133,
+        "trades": 4396,
+        "stopouts": 0,
+        "delay_ms": 500,
+        "last_stopout_utc": null,
+        "last_deal_utc": "2026.10.30 12:01:07",
+        "d1_warmup_bars": 313,
+        "archive_sha256": "c3a8d47a81b8cf27c858fdcf6b7e23ba604019e37c294553da59d3e159a893ff",
+        "binary_sha256": "3654c46458ef85265e9b9178695a964694a1a8647cc6aa1e481fdf58357356bf",
+        "carry_proof": {
+          "initial_deposit_usd": "20",
+          "deposit_deal": 1,
+          "deposit_count": 1,
+          "months": 202,
+          "linked_boundaries": 201,
+          "first_month": "2010-01",
+          "last_month": "2026-10"
+        },
+        "archive_path": "combined-207-036-203/runs/shared-usd20-targeted-growth-2010-ulang/native-evidence.zip"
+      },
+      "csv_matches": {
+        "mt5_deals.csv": {
+          "match": "identical_bytes",
+          "original_sha256": "1bd79ededa10bdf5676bb6b81deb49ba446c0275e38947fbb4702fafe56a04b6",
+          "repeat_sha256": "1bd79ededa10bdf5676bb6b81deb49ba446c0275e38947fbb4702fafe56a04b6"
+        },
+        "mt5_orders.csv": {
+          "match": "identical_bytes",
+          "original_sha256": "66078ba26cde7ac533dee4ac5b4ccf3648b87d281db498f188a6438d70c2578d",
+          "repeat_sha256": "66078ba26cde7ac533dee4ac5b4ccf3648b87d281db498f188a6438d70c2578d"
+        },
+        "monthly.csv": {
+          "match": "identical_bytes",
+          "original_sha256": "3e1836144eb9e1d9b9b2b3cf65b07fbf3fe5b631e678fad6c0debff13effcb42",
+          "repeat_sha256": "3e1836144eb9e1d9b9b2b3cf65b07fbf3fe5b631e678fad6c0debff13effcb42"
+        }
+      },
+      "native_evidence": {
+        "balance_before_surcharge_usd": "953.396",
+        "forced_closes": [],
+        "agent_lines": [
+          "final balance 95339.60 USD",
+          "NyaoGoldUTC,H1: 521892284 ticks, 100570 bars generated."
+        ]
+      }
+    },
+    {
+      "original": {
+        "label": "shared-usd20-doubling-growth-2010",
+        "period": "2010-2026",
+        "variant": "doubling-growth",
+        "from_utc": "2010-01-01",
+        "to_utc_exclusive": "2026-11-01",
+        "native_status": "completed",
+        "expected_ticks": 521892284,
+        "actual_ticks": 521892284,
+        "net_after_cost_usd": "6262.9968",
+        "final_balance_after_cost_usd": "6282.9968",
+        "equity_drawdown_relative": "46.86% (548 017.32)",
+        "equity_drawdown_maximal": "548 017.32 (46.86%)",
+        "margin_level": "13453.62%",
+        "observed_months": 202,
+        "positive_months": 113,
+        "trades": 4396,
+        "stopouts": 0,
+        "delay_ms": 500,
+        "last_stopout_utc": null,
+        "last_deal_utc": "2026.10.30 12:01:07",
+        "d1_warmup_bars": 313,
+        "archive_sha256": "f1009522e9db962ccc06468e9aa0f34eb28e468ce5a685272a0c5c20bc2dc764",
+        "binary_sha256": "f4967367823777eee7681a8efb4c5a0f16588398fea2444b556215cbb161016c",
+        "carry_proof": {
+          "initial_deposit_usd": "20",
+          "deposit_deal": 1,
+          "deposit_count": 1,
+          "months": 202,
+          "linked_boundaries": 201,
+          "first_month": "2010-01",
+          "last_month": "2026-10"
+        },
+        "archive_path": "combined-207-036-203/runs/shared-usd20-doubling-growth-2010/native-evidence.zip"
+      },
+      "repeat": {
+        "label": "shared-usd20-doubling-growth-2010-ulang",
+        "period": "2010-2026",
+        "variant": "doubling-growth",
+        "from_utc": "2010-01-01",
+        "to_utc_exclusive": "2026-11-01",
+        "native_status": "completed",
+        "expected_ticks": 521892284,
+        "actual_ticks": 521892284,
+        "net_after_cost_usd": "6262.9968",
+        "final_balance_after_cost_usd": "6282.9968",
+        "equity_drawdown_relative": "46.86% (548 017.32)",
+        "equity_drawdown_maximal": "548 017.32 (46.86%)",
+        "margin_level": "13453.62%",
+        "observed_months": 202,
+        "positive_months": 113,
+        "trades": 4396,
+        "stopouts": 0,
+        "delay_ms": 500,
+        "last_stopout_utc": null,
+        "last_deal_utc": "2026.10.30 12:01:07",
+        "d1_warmup_bars": 313,
+        "archive_sha256": "f85defe87d8430908a87a56ee4b1c418decc14ae7360b6c35d76b0b4c9dc2889",
+        "binary_sha256": "f4967367823777eee7681a8efb4c5a0f16588398fea2444b556215cbb161016c",
+        "carry_proof": {
+          "initial_deposit_usd": "20",
+          "deposit_deal": 1,
+          "deposit_count": 1,
+          "months": 202,
+          "linked_boundaries": 201,
+          "first_month": "2010-01",
+          "last_month": "2026-10"
+        },
+        "archive_path": "combined-207-036-203/runs/shared-usd20-doubling-growth-2010-ulang/native-evidence.zip"
+      },
+      "csv_matches": {
+        "mt5_deals.csv": {
+          "match": "identical_bytes",
+          "original_sha256": "a523d71f64d7edf38e5d3ed88e320ab55de4d67ef64ebd5172211c65debb9fb7",
+          "repeat_sha256": "a523d71f64d7edf38e5d3ed88e320ab55de4d67ef64ebd5172211c65debb9fb7"
+        },
+        "mt5_orders.csv": {
+          "match": "identical_bytes",
+          "original_sha256": "ff7e884500ee29fa210be2d65d3a7062e71173548ab97cc139a4f7cfd5dec24b",
+          "repeat_sha256": "ff7e884500ee29fa210be2d65d3a7062e71173548ab97cc139a4f7cfd5dec24b"
+        },
+        "monthly.csv": {
+          "match": "identical_bytes",
+          "original_sha256": "af1ab5cc6d103bc784d2999971f47e5c8676c817b98342be58719e883e694c2c",
+          "repeat_sha256": "af1ab5cc6d103bc784d2999971f47e5c8676c817b98342be58719e883e694c2c"
+        }
+      },
+      "native_evidence": {
+        "balance_before_surcharge_usd": "6655.2848",
+        "forced_closes": [],
+        "agent_lines": [
+          "final balance 665528.48 USD",
+          "NyaoGoldUTC,H1: 521892284 ticks, 100570 bars generated."
+        ]
+      }
+    }
+  ]
+}

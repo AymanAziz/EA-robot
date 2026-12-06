@@ -97,23 +97,75 @@
     }
   };
 
-  const stageNames = ["Cari signal", "Masuk BUY", "Gerak harga", "Keluar"];
+  const sellCopy = {
+    "207": {
+      signal: "Cari swing low. Bid turun melalui aras pecah swing.",
+      levels: "SL awal US$8 di atas entry, TP US$49 di bawahnya.",
+      profit: "Pecah swing disusuli penurunan ke arah TP.",
+      loss: "Pecah swing gagal bertahan dan harga naik semula."
+    },
+    "036": {
+      signal: "EMA menurun di bawah SMA, MACD di bawah signal dan ADX 27 melepasi 22.",
+      levels: "ATR contoh US$1.20. SL awal kira-kira US$5.31 di atas entry.",
+      profit: "Stop ATR turun selepas candle ditutup. EA ini tiada TP tetap.",
+      loss: "Harga menaik. Stop ATR kekal pada aras awal."
+    },
+    "203": {
+      signal: "KAMA mula turun. Harga di bawah EMA200 dan ER 0.56 melepasi 0.45.",
+      levels: "ATR contoh US$3. SL = 2 ATR, TP = 4.5× jarak SL.",
+      profit: "Trend turun berterusan, menghampiri sasaran 4.5× SL.",
+      loss: "Harga naik semula sebelum sampai ke sasaran."
+    }
+  };
+
+  const stageNames = ["Cari signal", "Masuk", "Gerak harga", "Keluar"];
   const visibleCounts = [6, 7, 10, 11];
   const money = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+  function scenario(id, outcome, side) {
+    const method = methods[id];
+    const path = method.paths[outcome];
+    if (side === "BUY") return { method, path };
+
+    const pivot = method.entry[3];
+    const mirror = price => Number((2 * pivot - price).toFixed(2));
+    const mirrorCandle = ([open, high, low, close]) => [mirror(open), mirror(low), mirror(high), mirror(close)];
+    const copy = sellCopy[id];
+
+    return {
+      method: {
+        timeframe: method.timeframe,
+        setup: method.setup.map(mirrorCandle),
+        entry: mirrorCandle(method.entry),
+        stop: mirror(method.stop),
+        target: method.target === undefined ? undefined : mirror(method.target),
+        swing: method.swing === undefined ? undefined : mirror(method.swing),
+        guides: method.guides?.map(([name, token, prices]) => [name, token, prices.map(mirror)]),
+        signal: copy.signal,
+        levels: copy.levels
+      },
+      path: {
+        ...path,
+        candles: path.candles.map(mirrorCandle),
+        trail: path.trail?.map(mirror),
+        move: copy[outcome]
+      }
+    };
+  }
 
   function init() {
     const canvas = document.getElementById("cmp-candles");
     const play = document.getElementById("cmp-method-play");
     const range = document.getElementById("cmp-method-step");
     const message = document.getElementById("cmp-method-message");
-    const selector = 'input[name="cmp-method"], input[name="cmp-outcome"]';
+    const selector = 'input[name="cmp-method"], input[name="cmp-outcome"], input[name="cmp-side"]';
     if (!canvas || !play || !range || !message) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
     const readSelection = name => document.querySelector('input[name="cmp-' + name + '"]:checked')?.value;
-    let method, path, outcome, stage;
+    let method, path, outcome, side, stage;
     let timer = null;
 
     function draw() {
@@ -140,8 +192,9 @@
       const font = theme("--body-font", "system-ui, sans-serif");
       const candles = [...method.setup, method.entry, ...path.candles];
       const shown = visibleCounts[stage];
-      const low = Math.min(method.stop, ...candles.map(candle => candle[2]));
-      const high = Math.max(method.target ?? method.stop, ...candles.map(candle => candle[1]));
+      const target = method.target ?? method.stop;
+      const low = Math.min(method.stop, target, ...candles.map(candle => candle[2]));
+      const high = Math.max(method.stop, target, ...candles.map(candle => candle[1]));
       const step = Number(((high - low) / 4).toPrecision(1));
       const lowTick = Math.floor((low - step * 0.3) / step);
       const highTick = Math.ceil((high + step * 0.3) / step);
@@ -199,12 +252,12 @@
       ctx.textAlign = "center";
       ctx.fillText("Urutan candle", (left + right) / 2, height - 12);
 
-      if (method.swing) level(method.swing, "Swing high", ochre, left);
+      if (method.swing) level(method.swing, side === "SELL" ? "Swing low" : "Swing high", ochre, left);
       if (stage >= 1) {
         const entry = method.entry[3];
         level(method.stop, "SL awal", red, x(6));
         if (method.target) level(method.target, "TP", green, x(6));
-        if (!method.swing || Math.abs(y(method.swing) - y(entry)) > 11) level(entry, "BUY", ink, x(6));
+        if (!method.swing || Math.abs(y(method.swing) - y(entry)) > 11) level(entry, side, ink, x(6));
       }
 
       const candleWidth = Math.max(3, Math.min(14, column * 0.58));
@@ -236,7 +289,7 @@
         }
         const last = levels.at(-1);
         line(x(9), y(last), x(tail), y(last), blue);
-        if (last > method.stop) level(last, "Stop ATR", blue, x(9));
+        if (last !== method.stop) level(last, "Stop ATR", blue, x(9));
       }
 
       if (stage >= 1) {
@@ -244,7 +297,7 @@
         if (method.swing && Math.abs(y(method.swing) - y(method.entry[3])) <= 11) {
           ctx.fillStyle = ink;
           ctx.textAlign = "center";
-          ctx.fillText("BUY", x(6), y(method.entry[3]) - 12);
+          ctx.fillText(side, x(6), y(method.entry[3]) - 12);
         }
       }
       if (stage === 3) mark(10, exitPrice(), outcome === "profit" ? green : red);
@@ -264,16 +317,21 @@
       stage = index;
       range.value = String(stage + 1);
       const entry = method.entry[3];
-      const delta = exitPrice() - entry;
+      const priceMove = exitPrice() - entry;
+      const delta = side === "SELL" ? -priceMove : priceMove;
+      const difference = (delta >= 0 ? "+US$" : "−US$") + money.format(Math.abs(delta));
+      const result = side === "SELL"
+        ? (delta >= 0 ? "Untung SELL " : "Rugi SELL ") + difference + " setiap auns sebelum kos."
+        : difference + " pada harga.";
+      const title = stage === 1 ? stageNames[stage] + " " + side : stageNames[stage];
       const description = [
         method.signal,
         "US$" + money.format(entry) + ". " + method.levels,
         path.move,
-        path.close + " pada US$" + money.format(exitPrice()) + ". "
-          + (delta >= 0 ? "+US$" : "−US$") + money.format(Math.abs(delta)) + " pada harga."
+        path.close + " pada US$" + money.format(exitPrice()) + ". " + result
       ];
-      message.value = stageNames[stage] + " · " + description[stage];
-      range.setAttribute("aria-valuetext", (stage + 1) + "/" + stageNames.length + ", " + stageNames[stage]);
+      message.value = title + " · " + description[stage];
+      range.setAttribute("aria-valuetext", (stage + 1) + "/" + stageNames.length + ", " + title);
       draw();
       updateButton();
     }
@@ -286,9 +344,10 @@
 
     function selectScenario() {
       const selected = readSelection("method");
-      method = Object.hasOwn(methods, selected) ? methods[selected] : methods["207"];
+      const id = Object.hasOwn(methods, selected) ? selected : "207";
       outcome = readSelection("outcome") === "loss" ? "loss" : "profit";
-      path = method.paths[outcome];
+      side = readSelection("side") === "sell" ? "SELL" : "BUY";
+      ({ method, path } = scenario(id, outcome, side));
       pause();
       seek(0);
     }

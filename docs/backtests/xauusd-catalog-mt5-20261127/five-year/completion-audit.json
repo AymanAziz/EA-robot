@@ -1,0 +1,33 @@
+{
+  "verified_utc": "2026-12-06T04:14:32.289156+00:00",
+  "result": "review",
+  "queue_drained": true,
+  "published_counts": {
+    "completed": 771,
+    "stopout": 65,
+    "scope_excluded": 1,
+    "blocked_data": 1
+  },
+  "verified_native_results": {
+    "completed": 771,
+    "entry_regime_profiles": 836,
+    "journal_rollover_profiles": 2,
+    "not_yet_verified": 1,
+    "position_context_indexes": 570,
+    "scope_excluded": 1,
+    "stopout": 65
+  },
+  "entry_profiles_recomputed": {
+    "matched": 570,
+    "no_trades": 266
+  },
+  "blocking_cases": [
+    {
+      "id": "EA1141",
+      "status": "blocked_data",
+      "reason": "EA1141: Bar D1 Agent ialah 568 dari 2020.01.02 00:00 hingga 2021.10.31 00:00",
+      "receipt": "runs/EA1141/native-cache-probe/receipt.json",
+      "receipt_sha256": "39fe4b8b84867aa571ec369807f1cf004b5ab250861c14ba6737a5cbe3ade399"
+    }
+  ]
+}
